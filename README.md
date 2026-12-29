@@ -123,3 +123,7 @@ cp .env.example .env
 - To use Claude instead: `LLM_PROVIDER=anthropic LLM_MODEL=claude-haiku-5-5` plus
   `ANTHROPIC_API_KEY` in `.env`. `eval/report.py` already prints what each mode would cost per PR at
   Claude Haiku 5.5 prices ($0.10 / $0.50 per million input / output tokens, Dec 2026).
+
+---
+
+Part of a series of three hard AI projects: [01 · LLM from scratch](https://github.com/isamkhan1809/01-llm-from-scratch) · [02 · AI code reviewer](https://github.com/isamkhan1809/02-ai-code-reviewer) · [03 · real-time voice agent](https://github.com/isamkhan1809/03-voice-agent)
