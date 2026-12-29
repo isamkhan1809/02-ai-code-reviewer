@@ -1,0 +1,60 @@
+{
+ "task_id": "openbao__1906",
+ "repo": "openbao/openbao",
+ "difficulty": "Type1_Direct",
+ "language": "Go",
+ "mode": "diff_only",
+ "n_human": 1,
+ "review": {
+  "comments": [
+   {
+    "file": "vault/logical_system.go",
+    "line": 2197,
+    "severity": "bug",
+    "body": "The comment 'revoke_error' should be 'revoke_error' instead of 'revoke_error'."
+   },
+   {
+    "file": "vault/logical_system.go",
+    "line": 2200,
+    "severity": "bug",
+    "body": "The comment 'last_renewal' should be 'last_renewal' instead of 'last_renewal'."
+   },
+   {
+    "file": "vault/logical_system.go",
+    "line": 2203,
+    "severity": "bug",
+    "body": "The comment 'expire_time' should be 'expire_time' instead of 'expire_time'."
+   },
+   {
+    "file": "vault/logical_system.go",
+    "line": 2206,
+    "severity": "bug",
+    "body": "The comment 'ttl' should be 'ttl' instead of 'ttl'."
+   },
+   {
+    "file": "vault/logical_system.go",
+    "line": 2208,
+    "severity": "bug",
+    "body": "The comment 'namespace_path' should be 'namespace_path' instead of 'namespace_path'."
+   }
+  ],
+  "input_tokens": 3718,
+  "output_tokens": 296,
+  "seconds": 47.9,
+  "model": "qwen2.5-coder:7b",
+  "context": null,
+  "dropped": 0
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 374,
+  "output_tokens": 6
+ },
+ "location_hits": 0,
+ "wall_seconds": 50.9,
+ "judge_v1": {
+  "matches": [],
+  "input_tokens": 340,
+  "output_tokens": 6
+ }
+}

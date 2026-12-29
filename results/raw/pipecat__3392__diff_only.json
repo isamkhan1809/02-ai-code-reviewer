@@ -1,0 +1,65 @@
+{
+ "task_id": "pipecat__3392",
+ "repo": "pipecat-ai/pipecat",
+ "difficulty": "Type2_Contextual",
+ "language": "Python",
+ "mode": "diff_only",
+ "n_human": 2,
+ "review": {
+  "comments": [
+   {
+    "file": "src/pipecat/services/websocket_service.py",
+    "line": 141,
+    "severity": "bug",
+    "body": "The `_disconnecting` flag is not reset after a successful reconnect, which could lead to incorrect behavior if the service is disconnected again."
+   },
+   {
+    "file": "src/pipecat/services/websocket_service.py",
+    "line": 176,
+    "severity": "bug",
+    "body": "The `_maybe_try_reconnect` method should handle the case where `self._reconnect_on_error` is False more gracefully, perhaps by logging a message and returning immediately without calling `report_error`."
+   },
+   {
+    "file": "src/pipecat/services/websocket_service.py",
+    "line": 184,
+    "severity": "bug",
+    "body": "The `_maybe_try_reconnect` method should handle the case where `self._reconnect_on_error` is False more gracefully, perhaps by logging a message and returning immediately without calling `report_error`."
+   },
+   {
+    "file": "src/pipecat/services/websocket_service.py",
+    "line": 187,
+    "severity": "bug",
+    "body": "The `_maybe_try_reconnect` method should handle the case where `self._reconnect_on_error` is False more gracefully, perhaps by logging a message and returning immediately without calling `report_error`."
+   },
+   {
+    "file": "src/pipecat/services/websocket_service.py",
+    "line": 188,
+    "severity": "bug",
+    "body": "The `_maybe_try_reconnect` method should handle the case where `self._reconnect_on_error` is False more gracefully, perhaps by logging a message and returning immediately without calling `report_error`."
+   }
+  ],
+  "input_tokens": 6811,
+  "output_tokens": 401,
+  "seconds": 89.7,
+  "model": "qwen2.5-coder:7b",
+  "context": null,
+  "dropped": 0
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 569,
+  "output_tokens": 6
+ },
+ "location_hits": 1,
+ "wall_seconds": 94.1,
+ "judge_v1": {
+  "matches": [
+   {
+    "human": "c_2",
+    "bot": 1
+   }
+  ],
+  "input_tokens": 535,
+  "output_tokens": 19
+ }
+}

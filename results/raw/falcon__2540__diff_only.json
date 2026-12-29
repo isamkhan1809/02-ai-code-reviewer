@@ -1,0 +1,60 @@
+{
+ "task_id": "falcon__2540",
+ "repo": "falconry/falcon",
+ "difficulty": "Type3_Latent_Candidate",
+ "language": "Python",
+ "mode": "diff_only",
+ "n_human": 6,
+ "review": {
+  "comments": [
+   {
+    "file": "falcon/request.py",
+    "line": 2022,
+    "severity": "bug",
+    "body": "The delimiter check should be case-insensitive to match the behavior of the existing FALSE_STRINGS set."
+   },
+   {
+    "file": "falcon/request.py",
+    "line": 2022,
+    "severity": "bug",
+    "body": "The delimiter check should handle Unicode characters properly, as Falcon may receive query parameters in various encodings."
+   },
+   {
+    "file": "falcon/request.py",
+    "line": 2022,
+    "severity": "bug",
+    "body": "The delimiter check should not allow empty strings as delimiters, as this would cause a ValueError."
+   },
+   {
+    "file": "tests/test_request_attrs.py",
+    "line": 1021,
+    "severity": "bug",
+    "body": "The test_get_param_as_list_space_delimited test should decode the query string before splitting it."
+   },
+   {
+    "file": "tests/test_request_attrs.py",
+    "line": 1042,
+    "severity": "bug",
+    "body": "The test_get_param_as_list_parse_qs_csv_vs_delimiter test should verify that the delimiter takes precedence over auto_parse_qs_csv."
+   }
+  ],
+  "input_tokens": 3651,
+  "output_tokens": 296,
+  "seconds": 40.2,
+  "model": "qwen2.5-coder:7b",
+  "context": null,
+  "dropped": 0
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 615,
+  "output_tokens": 6
+ },
+ "location_hits": 0,
+ "wall_seconds": 44.2,
+ "judge_v1": {
+  "matches": [],
+  "input_tokens": 581,
+  "output_tokens": 6
+ }
+}

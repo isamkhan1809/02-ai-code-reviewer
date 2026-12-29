@@ -1,0 +1,60 @@
+{
+ "task_id": "litgpt__2188",
+ "repo": "Lightning-AI/litgpt",
+ "difficulty": "Type2_Contextual",
+ "language": "Python",
+ "mode": "diff_only",
+ "n_human": 2,
+ "review": {
+  "comments": [
+   {
+    "file": "tests/test_serve.py",
+    "line": 287,
+    "severity": "bug",
+    "body": "The `subprocess.Popen` call should handle exceptions properly, such as `subprocess.CalledProcessError`, to ensure the test can properly fail if the server does not start correctly."
+   },
+   {
+    "file": "litgpt/deploy/serve.py",
+    "line": 70,
+    "severity": "bug",
+    "body": "The `generate_strategy` assignment should be simplified to avoid redundancy. It can be written as `self.generate_strategy or 'sequential' if self.devices > 1 else None`."
+   },
+   {
+    "file": "litgpt/deploy/serve.py",
+    "line": 100,
+    "severity": "bug",
+    "body": "The `generate_strategy` assignment in the `__init__` method of `Serve` should be consistent with the one in `__init__` of `ServeBase`. It should be `self.generate_strategy or 'sequential' if self.devices > 1 else None`."
+   },
+   {
+    "file": "litgpt/deploy/serve.py",
+    "line": 135,
+    "severity": "bug",
+    "body": "The `generate_strategy` assignment in the `__init__` method of `Serve` should be consistent with the one in `__init__` of `ServeBase`. It should be `self.generate_strategy or 'sequential' if self.devices > 1 else None`."
+   },
+   {
+    "file": "litgpt/deploy/serve.py",
+    "line": 253,
+    "severity": "bug",
+    "body": "The `generate_strategy` parameter in the `run_server` function should be optional and default to `None`. The default value should be `'sequential' if devices > 1 else None`."
+   }
+  ],
+  "input_tokens": 2430,
+  "output_tokens": 520,
+  "seconds": 55.0,
+  "model": "qwen2.5-coder:7b",
+  "context": null,
+  "dropped": 1
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 544,
+  "output_tokens": 6
+ },
+ "location_hits": 0,
+ "wall_seconds": 59.0,
+ "judge_v1": {
+  "matches": [],
+  "input_tokens": 542,
+  "output_tokens": 6
+ }
+}

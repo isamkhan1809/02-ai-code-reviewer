@@ -1,0 +1,60 @@
+{
+ "task_id": "pipecat__2819",
+ "repo": "pipecat-ai/pipecat",
+ "difficulty": "Type2_Contextual",
+ "language": "Python",
+ "mode": "diff_only",
+ "n_human": 5,
+ "review": {
+  "comments": [
+   {
+    "file": "src/pipecat/services/sarvam/tts.py",
+    "line": 95,
+    "severity": "bug",
+    "body": "The model name 'bulbul:v3' is missing a closing quote."
+   },
+   {
+    "file": "src/pipecat/services/sarvam/tts.py",
+    "line": 170,
+    "severity": "bug",
+    "body": "The model 'bulbul:v3' does not support 'pace' and 'loudness' parameters. These should be removed or handled appropriately."
+   },
+   {
+    "file": "src/pipecat/services/sarvam/tts.py",
+    "line": 317,
+    "severity": "bug",
+    "body": "The model 'bulbul:v3' does not support 'pace' and 'loudness' parameters. These should be removed or handled appropriately."
+   },
+   {
+    "file": "src/pipecat/services/sarvam/tts.py",
+    "line": 127,
+    "severity": "suggestion",
+    "body": "The description for 'temperature' parameter could be more concise and clear."
+   },
+   {
+    "file": "CHANGELOG.md",
+    "line": 12,
+    "severity": "suggestion",
+    "body": "The changelog entry should specify which classes or methods were updated."
+   }
+  ],
+  "input_tokens": 2910,
+  "output_tokens": 316,
+  "seconds": 49.9,
+  "model": "qwen2.5-coder:7b",
+  "context": null,
+  "dropped": 0
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 797,
+  "output_tokens": 6
+ },
+ "location_hits": 1,
+ "wall_seconds": 55.6,
+ "judge_v1": {
+  "matches": [],
+  "input_tokens": 815,
+  "output_tokens": 6
+ }
+}

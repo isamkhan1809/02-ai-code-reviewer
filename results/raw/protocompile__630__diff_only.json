@@ -1,0 +1,71 @@
+{
+ "task_id": "protocompile__630",
+ "repo": "bufbuild/protocompile",
+ "difficulty": "Type1_Direct",
+ "language": "Go",
+ "mode": "diff_only",
+ "n_human": 1,
+ "review": {
+  "comments": [
+   {
+    "file": "experimental/source/file.go",
+    "line": 154,
+    "severity": "bug",
+    "body": "This condition will never be true because `len(lines)` is always greater than `line` due to the 1-indexed nature of the line parameter."
+   },
+   {
+    "file": "experimental/source/file.go",
+    "line": 228,
+    "severity": "bug",
+    "body": "This line will always add `column` to `offset`, even if `column` is 0. This is unnecessary and could lead to incorrect results."
+   },
+   {
+    "file": "experimental/source/file.go",
+    "line": 239,
+    "severity": "bug",
+    "body": "This condition will never be true because `column` is always greater than 0. This is unnecessary and could lead to incorrect results."
+   },
+   {
+    "file": "experimental/source/span_test.go",
+    "line": 57,
+    "severity": "bug",
+    "body": "This test case is redundant because it duplicates a previous test case with the same parameters."
+   },
+   {
+    "file": "experimental/source/span_test.go",
+    "line": 60,
+    "severity": "bug",
+    "body": "This test case is redundant because it duplicates a previous test case with the same parameters."
+   }
+  ],
+  "input_tokens": 1084,
+  "output_tokens": 308,
+  "seconds": 31.3,
+  "model": "qwen2.5-coder:7b",
+  "context": null,
+  "dropped": 0
+ },
+ "judge": {
+  "matches": [
+   {
+    "human": "c_1",
+    "bot": 1,
+    "shared_problem": "This line will always add `column` to `offset`, even if `column` is 0. This is unnecessary and could lead to incorrect results."
+   }
+  ],
+  "input_tokens": 534,
+  "output_tokens": 64
+ },
+ "location_hits": 0,
+ "wall_seconds": 34.8,
+ "judge_v1": {
+  "matches": [
+   {
+    "human": "c_1",
+    "bot": 1
+   }
+  ],
+  "input_tokens": 343,
+  "output_tokens": 19
+ }
+}

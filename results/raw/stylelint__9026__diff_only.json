@@ -1,0 +1,60 @@
+{
+ "task_id": "stylelint__9026",
+ "repo": "stylelint/stylelint",
+ "difficulty": "Type1_Direct",
+ "language": "JavaScript",
+ "mode": "diff_only",
+ "n_human": 1,
+ "review": {
+  "comments": [
+   {
+    "file": "lib/rules/no-invalid-position-at-import-rule/index.mjs",
+    "line": 47,
+    "severity": "bug",
+    "body": "The condition `!(nodeName === 'layer' && typeof node.nodes === 'undefined')` is incorrect. It should be `nodeName === 'layer' && node.nodes === null` to correctly identify layers without blocks."
+   },
+   {
+    "file": "lib/rules/no-invalid-position-at-import-rule/__tests__/index.mjs",
+    "line": 82,
+    "severity": "bug",
+    "body": "The test case for a layer block before an import rule is incorrect. The `endLine` and `endColumn` should be updated to reflect the actual end of the code block."
+   },
+   {
+    "file": "lib/rules/no-invalid-position-at-import-rule/index.mjs",
+    "line": 46,
+    "severity": "suggestion",
+    "body": "Consider adding a comment explaining why the condition `!(nodeName === 'layer' && typeof node.nodes === 'undefined')` is necessary."
+   },
+   {
+    "file": "lib/rules/no-invalid-position-at-import-rule/__tests__/index.mjs",
+    "line": 82,
+    "severity": "suggestion",
+    "body": "The test case for a layer block before an import rule should include a description of the expected behavior."
+   },
+   {
+    "file": "lib/rules/no-invalid-position-at-import-rule/index.mjs",
+    "line": 46,
+    "severity": "suggestion",
+    "body": "The condition `!(nodeName === 'layer' && typeof node.nodes === 'undefined')` can be simplified to `nodeName === 'layer' && !node.nodes`."
+   }
+  ],
+  "input_tokens": 800,
+  "output_tokens": 385,
+  "seconds": 35.1,
+  "model": "qwen2.5-coder:7b",
+  "context": null,
+  "dropped": 0
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 484,
+  "output_tokens": 6
+ },
+ "location_hits": 0,
+ "wall_seconds": 37.8,
+ "judge_v1": {
+  "matches": [],
+  "input_tokens": 450,
+  "output_tokens": 6
+ }
+}

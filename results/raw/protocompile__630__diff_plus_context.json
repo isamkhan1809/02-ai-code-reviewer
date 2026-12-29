@@ -1,0 +1,69 @@
+{
+ "task_id": "protocompile__630",
+ "repo": "bufbuild/protocompile",
+ "difficulty": "Type1_Direct",
+ "language": "Go",
+ "mode": "diff_plus_context",
+ "n_human": 1,
+ "review": {
+  "comments": [
+   {
+    "file": "experimental/source/file.go",
+    "line": 154,
+    "severity": "bug",
+    "body": "This change will cause an out-of-bounds access if `line` is greater than the number of lines in the file. The condition should be `len(lines) <= line`."
+   },
+   {
+    "file": "experimental/source/file.go",
+    "line": 227,
+    "severity": "bug",
+    "body": "This change will cause an off-by-one error if `column` is greater than 0. The `offset` should be incremented by `column - 1` instead of `column`."
+   },
+   {
+    "file": "experimental/source/file.go",
+    "line": 238,
+    "severity": "bug",
+    "body": "This change will cause an off-by-one error if `column` is greater than 0. The `offset` should be incremented by `column - 1` instead of `column`."
+   },
+   {
+    "file": "experimental/source/span_test.go",
+    "line": 31,
+    "severity": "bug",
+    "body": "This change will cause the test to fail if the file does not end with a newline. The test should include a file that does not end with a newline."
+   },
+   {
+    "file": "experimental/source/span_test.go",
+    "line": 57,
+    "severity": "bug",
+    "body": "This change will cause the test to fail if the file does not end with a newline. The test should include a file that does not end with a newline."
+   }
+  ],
+  "input_tokens": 2962,
+  "output_tokens": 364,
+  "seconds": 44.1,
+  "model": "qwen2.5-coder:7b",
+  "context": {
+   "symbols": [
+    "inverseLocation",
+    "LineOffsets",
+    "TestLocation"
+   ],
+   "candidates": 9,
+   "kept": 9,
+   "context_tokens": 1265
+  },
+  "dropped": 0
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 430,
+  "output_tokens": 6
+ },
+ "location_hits": 0,
+ "wall_seconds": 47.6,
+ "judge_v1": {
+  "matches": [],
+  "input_tokens": 396,
+  "output_tokens": 6
+ }
+}

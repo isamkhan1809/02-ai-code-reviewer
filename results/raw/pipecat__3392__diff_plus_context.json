@@ -1,0 +1,114 @@
+{
+ "task_id": "pipecat__3392",
+ "repo": "pipecat-ai/pipecat",
+ "difficulty": "Type2_Contextual",
+ "language": "Python",
+ "mode": "diff_plus_context",
+ "n_human": 2,
+ "review": {
+  "comments": [
+   {
+    "file": "src/pipecat/services/websocket_service.py",
+    "line": 121,
+    "severity": "bug",
+    "body": "The `_maybe_try_reconnect` method should handle the case where `self._reconnect_on_error` is False by returning False and not calling `report_error`."
+   },
+   {
+    "file": "src/pipecat/services/websocket_service.py",
+    "line": 172,
+    "severity": "bug",
+    "body": "The `_receive_task_handler` method should handle the case where `self._disconnecting` is True by returning False and not attempting to reconnect."
+   },
+   {
+    "file": "src/pipecat/services/websocket_service.py",
+    "line": 176,
+    "severity": "bug",
+    "body": "The `_receive_task_handler` method should handle the case where `self._reconnect_on_error` is False by returning False and not attempting to reconnect."
+   },
+   {
+    "file": "src/pipecat/services/websocket_service.py",
+    "line": 181,
+    "severity": "bug",
+    "body": "The `_receive_task_handler` method should handle the case where `self._disconnecting` is True by returning False and not attempting to reconnect."
+   },
+   {
+    "file": "src/pipecat/services/websocket_service.py",
+    "line": 185,
+    "severity": "bug",
+    "body": "The `_receive_task_handler` method should handle the case where `self._reconnect_on_error` is False by returning False and not attempting to reconnect."
+   }
+  ],
+  "input_tokens": 13367,
+  "output_tokens": 364,
+  "seconds": 161.6,
+  "model": "qwen2.5-coder:7b",
+  "context": {
+   "symbols": [
+    "_connect",
+    "_disconnect",
+    "_disconnect",
+    "_connect",
+    "_disconnect",
+    "_connect",
+    "_connect",
+    "_disconnect",
+    "_disconnect",
+    "_connect",
+    "_disconnect",
+    "_connect",
+    "_disconnect",
+    "_connect",
+    "_connect",
+    "_disconnect",
+    "_connect",
+    "_disconnect",
+    "_disconnect",
+    "_connect",
+    "_connect",
+    "_disconnect",
+    "_connect",
+    "_disconnect",
+    "_connect",
+    "_disconnect",
+    "_connect",
+    "_disconnect",
+    "_connect",
+    "_disconnect",
+    "_connect",
+    "_disconnect",
+    "_connect",
+    "_disconnect",
+    "_disconnect",
+    "_connect",
+    "_disconnect",
+    "_connect",
+    "_connect",
+    "_disconnect",
+    "_disconnect",
+    "_connect",
+    "_maybe_try_reconnect",
+    "WebsocketService",
+    "__init__",
+    "_receive_task_handler",
+    "_connect",
+    "_disconnect"
+   ],
+   "candidates": 95,
+   "kept": 39,
+   "context_tokens": 5966
+  },
+  "dropped": 0
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 535,
+  "output_tokens": 6
+ },
+ "location_hits": 1,
+ "wall_seconds": 166.2,
+ "judge_v1": {
+  "matches": [],
+  "input_tokens": 501,
+  "output_tokens": 6
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "task_id": "protocompile__569",
+ "repo": "bufbuild/protocompile",
+ "difficulty": "Type1_Direct",
+ "language": "Go",
+ "mode": "diff_plus_context",
+ "n_human": 3,
+ "review": {
+  "comments": [
+   {
+    "file": "internal/toposort/toposort.go",
+    "line": 24,
+    "severity": "bug",
+    "body": "Removing the initialization of `s.state` and moving the clearing logic to the defer block can lead to state reuse between calls to `Sort`, which is the bug this PR is fixing."
+   },
+   {
+    "file": "internal/toposort/toposort.go",
+    "line": 62,
+    "severity": "bug",
+    "body": "The `defer` block should clear `s.state` and `s.stack` before setting `s.iterating` to false, otherwise the state can be left in an inconsistent state."
+   },
+   {
+    "file": "internal/toposort/toposort.go",
+    "line": 91,
+    "severity": "bug",
+    "body": "The state should be set to `sorted` after yielding the node, otherwise nodes that are not yielded will not be marked as sorted."
+   },
+   {
+    "file": "internal/toposort/toposort.go",
+    "line": 113,
+    "severity": "bug",
+    "body": "The state should be set to `walking` before pushing the node, otherwise nodes that are not visited will not be marked as walking."
+   },
+   {
+    "file": "internal/toposort/toposort.go",
+    "line": 116,
+    "severity": "bug",
+    "body": "The state should be set to `sorted` after yielding the node, otherwise nodes that are not yielded will not be marked as sorted."
+   }
+  ],
+  "input_tokens": 3274,
+  "output_tokens": 357,
+  "seconds": 45.2,
+  "model": "qwen2.5-coder:7b",
+  "context": {
+   "symbols": [
+    "Sort",
+    "push"
+   ],
+   "candidates": 15,
+   "kept": 15,
+   "context_tokens": 1596
+  },
+  "dropped": 0
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 552,
+  "output_tokens": 6
+ },
+ "location_hits": 0,
+ "wall_seconds": 48.7,
+ "judge_v1": {
+  "matches": [],
+  "input_tokens": 518,
+  "output_tokens": 6
+ }
+}

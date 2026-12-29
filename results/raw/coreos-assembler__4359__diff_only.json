@@ -1,0 +1,54 @@
+{
+ "task_id": "coreos-assembler__4359",
+ "repo": "coreos/coreos-assembler",
+ "difficulty": "Type1_Direct",
+ "language": "Go",
+ "mode": "diff_only",
+ "n_human": 1,
+ "review": {
+  "comments": [
+   {
+    "file": "mantle/kola/tests/misc/multipath.go",
+    "line": 267,
+    "severity": "bug",
+    "body": "The test expects 1 multipath device after reboot, but it should verify that the multipath device is still active and not just present."
+   },
+   {
+    "file": "mantle/platform/qemu.go",
+    "line": 452,
+    "severity": "bug",
+    "body": "The function should handle the case where the device is not found in the block device list."
+   },
+   {
+    "file": "src/cosalib/fedora_messaging_request.py",
+    "line": 198,
+    "severity": "bug",
+    "body": "The loop will cause multiple callbacks and errbacks to be added to each consumer, leading to potential issues."
+   },
+   {
+    "file": "mantle/platform/machine/qemu/machine.go",
+    "line": 129,
+    "severity": "bug",
+    "body": "The function should handle the case where the device is not found in the block device list."
+   }
+  ],
+  "input_tokens": 2403,
+  "output_tokens": 256,
+  "seconds": 30.9,
+  "model": "qwen2.5-coder:7b",
+  "context": null,
+  "dropped": 0
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 451,
+  "output_tokens": 6
+ },
+ "location_hits": 0,
+ "wall_seconds": 36.1,
+ "judge_v1": {
+  "matches": [],
+  "input_tokens": 748,
+  "output_tokens": 6
+ }
+}

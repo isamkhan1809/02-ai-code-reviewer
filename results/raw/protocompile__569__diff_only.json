@@ -1,0 +1,60 @@
+{
+ "task_id": "protocompile__569",
+ "repo": "bufbuild/protocompile",
+ "difficulty": "Type1_Direct",
+ "language": "Go",
+ "mode": "diff_only",
+ "n_human": 3,
+ "review": {
+  "comments": [
+   {
+    "file": "internal/toposort/toposort.go",
+    "line": 62,
+    "severity": "bug",
+    "body": "The `clear(s.state)` call is redundant since `s.state = make(map[Key]byte)` already clears the map."
+   },
+   {
+    "file": "internal/toposort/toposort.go",
+    "line": 72,
+    "severity": "bug",
+    "body": "The `s.stack = s.stack[:0]` line is unnecessary since `clear(s.stack)` already clears the slice."
+   },
+   {
+    "file": "internal/toposort/toposort.go",
+    "line": 83,
+    "severity": "bug",
+    "body": "The comment 'The state tracks whether this node has been visisted and if its the first or second visit through the loop.' is incorrect. The state tracks whether the node is 'unsorted', 'walking', or 'sorted'."
+   },
+   {
+    "file": "internal/toposort/toposort.go",
+    "line": 91,
+    "severity": "bug",
+    "body": "The `s.state[k] = walking` line should be `s.state[k] = unsorted` to correctly mark the node as being visited for the first time."
+   },
+   {
+    "file": "internal/toposort/toposort.go",
+    "line": 100,
+    "severity": "bug",
+    "body": "The `s.state[k] = sorted` line should be outside the `if !yield(node)` block to ensure the node is marked as sorted even if the yield function returns false."
+   }
+  ],
+  "input_tokens": 1177,
+  "output_tokens": 369,
+  "seconds": 27.7,
+  "model": "qwen2.5-coder:7b",
+  "context": null,
+  "dropped": 0
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 563,
+  "output_tokens": 6
+ },
+ "location_hits": 1,
+ "wall_seconds": 30.5,
+ "judge_v1": {
+  "matches": [],
+  "input_tokens": 529,
+  "output_tokens": 6
+ }
+}

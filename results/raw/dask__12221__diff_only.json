@@ -1,0 +1,60 @@
+{
+ "task_id": "dask__12221",
+ "repo": "dask/dask",
+ "difficulty": "Type1_Direct",
+ "language": "Python",
+ "mode": "diff_only",
+ "n_human": 2,
+ "review": {
+  "comments": [
+   {
+    "file": "dask/tests/test_system.py",
+    "line": 37,
+    "severity": "bug",
+    "body": "The `monkeypatch_cpu_count` fixture is not used in the test cases, leading to potential issues with the monkeypatched functions."
+   },
+   {
+    "file": "dask/tests/test_system.py",
+    "line": 62,
+    "severity": "bug",
+    "body": "The `sched_getaffinity` function is used without checking if it's available, which could lead to an AttributeError."
+   },
+   {
+    "file": "dask/tests/test_system.py",
+    "line": 73,
+    "severity": "bug",
+    "body": "The `psutil.Process().cpu_affinity(value)` method does not change the reading of `os.process_cpu_count()` on Windows, so this check is redundant."
+   },
+   {
+    "file": "dask/tests/test_system.py",
+    "line": 81,
+    "severity": "bug",
+    "body": "The `LINUX` constant is used without being defined in the test cases, which could lead to a NameError."
+   },
+   {
+    "file": "dask/system.py",
+    "line": 46,
+    "severity": "bug",
+    "body": "The `cpu_count` function returns `1` if `os.cpu_count()` is `None`, which could lead to incorrect results."
+   }
+  ],
+  "input_tokens": 3055,
+  "output_tokens": 323,
+  "seconds": 37.9,
+  "model": "qwen2.5-coder:7b",
+  "context": null,
+  "dropped": 0
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 463,
+  "output_tokens": 6
+ },
+ "location_hits": 0,
+ "wall_seconds": 41.1,
+ "judge_v1": {
+  "matches": [],
+  "input_tokens": 454,
+  "output_tokens": 6
+ }
+}

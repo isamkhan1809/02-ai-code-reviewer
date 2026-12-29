@@ -1,0 +1,75 @@
+{
+ "task_id": "dask__12106",
+ "repo": "dask/dask",
+ "difficulty": "Type2_Contextual",
+ "language": "Python",
+ "mode": "diff_plus_context",
+ "n_human": 3,
+ "review": {
+  "comments": [
+   {
+    "file": "dask/array/core.py",
+    "line": 3906,
+    "severity": "bug",
+    "body": "The `safe_chunk_size` calculation is incorrect. It should be based on the `zarr_write_chunks` instead of the `dask_write_chunks`."
+   },
+   {
+    "file": "dask/array/core.py",
+    "line": 3922,
+    "severity": "bug",
+    "body": "The `PerformanceWarning` is raised and then the function breaks. This should be a `ValueError` to indicate a critical issue."
+   },
+   {
+    "file": "dask/array/tests/test_array_core.py",
+    "line": 5128,
+    "severity": "bug",
+    "body": "The `region_spec` parameter is not used in the test function. This parameter should be utilized to test different scenarios."
+   },
+   {
+    "file": "dask/array/tests/test_array_core.py",
+    "line": 5186,
+    "severity": "bug",
+    "body": "The `test_zarr_risky_shards_warns` test does not verify that the warning is raised. It should assert that the warning message is as expected."
+   },
+   {
+    "file": "dask/array/tests/test_array_core.py",
+    "line": 5186,
+    "severity": "bug",
+    "body": "The `test_zarr_risky_shards_warns` test does not verify that the warning is raised. It should assert that the warning message is as expected."
+   },
+   {
+    "file": "dask/array/tests/test_array_core.py",
+    "line": 5186,
+    "severity": "bug",
+    "body": "The `test_zarr_risky_shards_warns` test does not verify that the warning is raised. It should assert that the warning message is as expected."
+   }
+  ],
+  "input_tokens": 7574,
+  "output_tokens": 426,
+  "seconds": 109.4,
+  "model": "qwen2.5-coder:7b",
+  "context": {
+   "symbols": [
+    "to_zarr",
+    "test_zarr_to_zarr_shards",
+    "test_zarr_risky_shards_warns"
+   ],
+   "candidates": 11,
+   "kept": 11,
+   "context_tokens": 3723
+  },
+  "dropped": 0
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 611,
+  "output_tokens": 6
+ },
+ "location_hits": 1,
+ "wall_seconds": 114.3,
+ "judge_v1": {
+  "matches": [],
+  "input_tokens": 636,
+  "output_tokens": 6
+ }
+}

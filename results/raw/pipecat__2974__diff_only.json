@@ -1,0 +1,66 @@
+{
+ "task_id": "pipecat__2974",
+ "repo": "pipecat-ai/pipecat",
+ "difficulty": "Type1_Direct",
+ "language": "Python",
+ "mode": "diff_only",
+ "n_human": 2,
+ "review": {
+  "comments": [
+   {
+    "file": "src/pipecat/transcriptions/language.py",
+    "line": 608,
+    "severity": "bug",
+    "body": "The function should handle the case where `language` is not a `Language` enum. Currently, it will raise an AttributeError."
+   },
+   {
+    "file": "src/pipecat/transcriptions/language.py",
+    "line": 617,
+    "severity": "bug",
+    "body": "The function should handle the case where `language` is not a `Language` enum. Currently, it will raise an AttributeError."
+   },
+   {
+    "file": "src/pipecat/transcriptions/language.py",
+    "line": 622,
+    "severity": "bug",
+    "body": "The function should handle the case where `language` is not a `Language` enum. Currently, it will raise an AttributeError."
+   },
+   {
+    "file": "src/pipecat/services/xtts/tts.py",
+    "line": 65,
+    "severity": "bug",
+    "body": "The function should handle the case where `language` is not a `Language` enum. Currently, it will raise an AttributeError."
+   },
+   {
+    "file": "src/pipecat/services/xtts/tts.py",
+    "line": 69,
+    "severity": "bug",
+    "body": "The function should handle the case where `language` is not a `Language` enum. Currently, it will raise an AttributeError."
+   },
+   {
+    "file": "src/pipecat/services/xtts/tts.py",
+    "line": 70,
+    "severity": "bug",
+    "body": "The function should handle the case where `language` is not a `Language` enum. Currently, it will raise an AttributeError."
+   }
+  ],
+  "input_tokens": 10027,
+  "output_tokens": 406,
+  "seconds": 119.8,
+  "model": "qwen2.5-coder:7b",
+  "context": null,
+  "dropped": 0
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 628,
+  "output_tokens": 6
+ },
+ "location_hits": 0,
+ "wall_seconds": 123.4,
+ "judge_v1": {
+  "matches": [],
+  "input_tokens": 618,
+  "output_tokens": 6
+ }
+}

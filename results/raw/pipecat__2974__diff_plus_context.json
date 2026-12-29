@@ -1,0 +1,61 @@
+{
+ "task_id": "pipecat__2974",
+ "repo": "pipecat-ai/pipecat",
+ "difficulty": "Type1_Direct",
+ "language": "Python",
+ "mode": "diff_plus_context",
+ "n_human": 2,
+ "review": {
+  "comments": [],
+  "input_tokens": 8194,
+  "output_tokens": 20,
+  "seconds": 59.2,
+  "model": "qwen2.5-coder:7b",
+  "context": {
+   "symbols": [
+    "language_to_async_language",
+    "language_to_service_language",
+    "language_to_aws_language",
+    "language_to_azure_language",
+    "language_to_cartesia_language",
+    "language_to_elevenlabs_language",
+    "language_to_elevenlabs_language",
+    "language_to_fal_language",
+    "language_to_gladia_language",
+    "language_to_gemini_language",
+    "language_to_google_stt_language",
+    "language_to_google_tts_language",
+    "language_to_lmnt_language",
+    "language_to_minimax_language",
+    "language_to_neuphonic_lang_code",
+    "language_to_playht_language",
+    "language_to_rime_language",
+    "language_to_riva_language",
+    "language_to_sarvam_language",
+    "language_to_sarvam_language",
+    "_process_config",
+    "_language_to_speechmatics_language",
+    "language_to_whisper_language",
+    "language_to_whisper_language",
+    "language_to_xtts_language",
+    "resolve_language"
+   ],
+   "candidates": 107,
+   "kept": 8,
+   "context_tokens": 5956
+  },
+  "dropped": 0
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "location_hits": 0,
+ "wall_seconds": 62.1,
+ "judge_v1": {
+  "matches": [],
+  "input_tokens": 0,
+  "output_tokens": 0
+ }
+}

@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+httpx
+pyjwt
+cryptography
+python-dotenv
+matplotlib
+tree-sitter>=0.25
+tree-sitter-python
+tree-sitter-javascript
+tree-sitter-typescript
+tree-sitter-go
+tree-sitter-java
+pytest

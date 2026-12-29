@@ -1,0 +1,81 @@
+{
+ "task_id": "falcon__2572",
+ "repo": "falconry/falcon",
+ "difficulty": "Type3_Latent_Candidate",
+ "language": "Python",
+ "mode": "diff_only",
+ "n_human": 6,
+ "review": {
+  "comments": [
+   {
+    "file": "tests/test_testing.py",
+    "line": 246,
+    "severity": "bug",
+    "body": "The `print` statement inside the `redirected` context manager will not work as intended because `redirected` already redirects `stdout`. This will not capture the output of the `print` statement."
+   },
+   {
+    "file": "falcon/testing/helpers.py",
+    "line": 1362,
+    "severity": "bug",
+    "body": "The `redirected` context manager is deprecated but still has a docstring that suggests using it. This is misleading and should be updated to reflect the deprecation."
+   },
+   {
+    "file": "tests/test_cmd_inspect_app.py",
+    "line": 171,
+    "severity": "bug",
+    "body": "The `redirected` context manager is deprecated but still used in this test. This should be updated to use `contextlib.redirect_stdout` instead."
+   },
+   {
+    "file": "tests/test_cmd_inspect_app.py",
+    "line": 186,
+    "severity": "bug",
+    "body": "The `redirected` context manager is deprecated but still used in this test. This should be updated to use `contextlib.redirect_stderr` instead."
+   },
+   {
+    "file": "docs/_newsfragments/2569.misc.rst",
+    "line": 1,
+    "severity": "suggestion",
+    "body": "The news fragment should include a link to the deprecation warning in the code for better context."
+   }
+  ],
+  "input_tokens": 1789,
+  "output_tokens": 354,
+  "seconds": 50.6,
+  "model": "qwen2.5-coder:7b",
+  "context": null,
+  "dropped": 0
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 1712,
+  "output_tokens": 327
+ },
+ "location_hits": 0,
+ "wall_seconds": 63.7,
+ "judge_v1": {
+  "matches": [
+   {
+    "human": "c_1",
+    "bot": 1
+   },
+   {
+    "human": "c_2",
+    "bot": 0
+   },
+   {
+    "human": "c_3",
+    "bot": 2
+   },
+   {
+    "human": "c_4",
+    "bot": 3
+   },
+   {
+    "human": "c_5",
+    "bot": 4
+   }
+  ],
+  "input_tokens": 633,
+  "output_tokens": 85
+ }
+}

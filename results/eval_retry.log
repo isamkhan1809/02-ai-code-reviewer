@@ -1,0 +1,2 @@
+30 PRs · reviewer=ollama:qwen2.5-coder:7b · judge=ollama:qwen2.5-coder:7b
+[16/30] agents__4846                             diff_plus_context  ERR CalledProcessError: Command ['git', '-C', '/Users/isamkhan/.  (1s)

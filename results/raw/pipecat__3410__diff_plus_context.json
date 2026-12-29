@@ -1,0 +1,82 @@
+{
+ "task_id": "pipecat__3410",
+ "repo": "pipecat-ai/pipecat",
+ "difficulty": "Type1_Direct",
+ "language": "Python",
+ "mode": "diff_plus_context",
+ "n_human": 2,
+ "review": {
+  "comments": [
+   {
+    "file": "src/pipecat/serializers/vonage.py",
+    "line": 102,
+    "severity": "bug",
+    "body": "The comment 'Vonage expects raw binary PCM data (not base64 encoded)' is incorrect. Vonage expects PCM data to be base64 encoded."
+   },
+   {
+    "file": "src/pipecat/transports/websocket/fastapi.py",
+    "line": 431,
+    "severity": "bug",
+    "body": "The comment 'Drop any partially buffered audio to avoid replaying stale PCM' is misleading. The code clears the buffer, which is the opposite of what the comment suggests."
+   },
+   {
+    "file": "src/pipecat/transports/websocket/fastapi.py",
+    "line": 504,
+    "severity": "bug",
+    "body": "The line `self._audio_send_buffer.extend(bytes(payload))` is unnecessary. The payload is already a bytes object."
+   },
+   {
+    "file": "src/pipecat/transports/websocket/fastapi.py",
+    "line": 507,
+    "severity": "bug",
+    "body": "The line `del self._audio_send_buffer[:packet_bytes]` should be `del self._audio_send_buffer[:len(chunk)]` to correctly remove the sent chunk from the buffer."
+   },
+   {
+    "file": "src/pipecat/transports/websocket/fastapi.py",
+    "line": 513,
+    "severity": "bug",
+    "body": "The line `await self._client.send(payload)` should be `await self._client.send(chunk)` to send the correct chunk of data."
+   },
+   {
+    "file": "src/pipecat/transports/websocket/fastapi.py",
+    "line": 515,
+    "severity": "bug",
+    "body": "The line `logger.error(f\"{self} exception sending data: {e.__class__.__name__} ({e})\")` should include the `self._client` or `self._transport` to provide more context about the error."
+   }
+  ],
+  "input_tokens": 10519,
+  "output_tokens": 468,
+  "seconds": 115.7,
+  "model": "qwen2.5-coder:7b",
+  "context": {
+   "symbols": [
+    "VonageFrameSerializer",
+    "InputParams",
+    "__init__",
+    "setup",
+    "serialize",
+    "deserialize",
+    "_write_frame",
+    "process_frame",
+    "FastAPIWebsocketParams",
+    "__init__"
+   ],
+   "candidates": 55,
+   "kept": 26,
+   "context_tokens": 6000
+  },
+  "dropped": 0
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 629,
+  "output_tokens": 6
+ },
+ "location_hits": 0,
+ "wall_seconds": 121.8,
+ "judge_v1": {
+  "matches": [],
+  "input_tokens": 628,
+  "output_tokens": 6
+ }
+}

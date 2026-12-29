@@ -1,0 +1,81 @@
+{
+ "task_id": "openbao__1906",
+ "repo": "openbao/openbao",
+ "difficulty": "Type1_Direct",
+ "language": "Go",
+ "mode": "diff_plus_context",
+ "n_human": 1,
+ "review": {
+  "comments": [
+   {
+    "file": "vault/logical_system.go",
+    "line": 2179,
+    "severity": "bug",
+    "body": "The response data should include 'expire_time' and 'ttl' only if they are not zero. Currently, they are always included, which may lead to incorrect data for leases that have not yet expired."
+   },
+   {
+    "file": "vault/logical_system.go",
+    "line": 2180,
+    "severity": "bug",
+    "body": "The response data should include 'renewable' only if the lease is renewable. Currently, it is always included, which may lead to incorrect data for non-renewable leases."
+   },
+   {
+    "file": "vault/logical_system.go",
+    "line": 2181,
+    "severity": "bug",
+    "body": "The response data should include 'last_renewal' only if the lease has been renewed. Currently, it is always included, which may lead to incorrect data for leases that have not been renewed."
+   },
+   {
+    "file": "vault/logical_system.go",
+    "line": 2182,
+    "severity": "bug",
+    "body": "The response data should include 'namespace_path' only if the lease is associated with a namespace. Currently, it is always included, which may lead to incorrect data for leases that are not associated with a namespace."
+   },
+   {
+    "file": "vault/logical_system.go",
+    "line": 2183,
+    "severity": "bug",
+    "body": "The response data should include 'revoke_error' only if the lease has a non-empty revoke error. Currently, it is always included, which may lead to incorrect data for leases that do not have a revoke error."
+   },
+   {
+    "file": "vault/logical_system.go",
+    "line": 2184,
+    "severity": "bug",
+    "body": "The response data should include 'ttl' only if the lease has a non-zero TTL. Currently, it is always included, which may lead to incorrect data for leases that have a zero TTL."
+   }
+  ],
+  "input_tokens": 12344,
+  "output_tokens": 475,
+  "seconds": 143.1,
+  "model": "qwen2.5-coder:7b",
+  "context": {
+   "symbols": [
+    "inMemoryLeaseInfo",
+    "FetchLeaseInfo",
+    "leaseInfoForExport",
+    "FetchLeaseTimesByToken",
+    "TestExpiration_FetchLeaseTimesIrrevocable",
+    "TestExpiration_revokeEntry_rejected_fairsharing",
+    "handleLeaseLookup",
+    "leasePaths",
+    "TestSystemBackend_leases"
+   ],
+   "candidates": 35,
+   "kept": 26,
+   "context_tokens": 5994
+  },
+  "dropped": 0
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 536,
+  "output_tokens": 6
+ },
+ "location_hits": 0,
+ "wall_seconds": 150.1,
+ "judge_v1": {
+  "matches": [],
+  "input_tokens": 502,
+  "output_tokens": 6
+ }
+}

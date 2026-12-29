@@ -1,0 +1,72 @@
+{
+ "task_id": "pipecat__2819",
+ "repo": "pipecat-ai/pipecat",
+ "difficulty": "Type2_Contextual",
+ "language": "Python",
+ "mode": "diff_plus_context",
+ "n_human": 5,
+ "review": {
+  "comments": [
+   {
+    "file": "src/pipecat/services/sarvam/tts.py",
+    "line": 95,
+    "severity": "bug",
+    "body": "The model parameter in SarvamHttpTTSService is incorrectly set to 'bulbul:v3,' which should be 'bulbul:v3-beta' or 'bulbul:v3' based on the documentation."
+   },
+   {
+    "file": "src/pipecat/services/sarvam/tts.py",
+    "line": 100,
+    "severity": "bug",
+    "body": "The model parameter in SarvamHttpTTSService is incorrectly set to 'bulbul:v3,' which should be 'bulbul:v3-beta' or 'bulbul:v3' based on the documentation."
+   },
+   {
+    "file": "src/pipecat/services/sarvam/tts.py",
+    "line": 124,
+    "severity": "bug",
+    "body": "The model parameter in SarvamTTSService is incorrectly set to 'bulbul:v3,' which should be 'bulbul:v3-beta' or 'bulbul:v3' based on the documentation."
+   },
+   {
+    "file": "src/pipecat/services/sarvam/tts.py",
+    "line": 129,
+    "severity": "bug",
+    "body": "The model parameter in SarvamTTSService is incorrectly set to 'bulbul:v3,' which should be 'bulbul:v3-beta' or 'bulbul:v3' based on the documentation."
+   },
+   {
+    "file": "src/pipecat/services/sarvam/tts.py",
+    "line": 144,
+    "severity": "bug",
+    "body": "The model parameter in SarvamTTSService is incorrectly set to 'bulbul:v3,' which should be 'bulbul:v3-beta' or 'bulbul:v3' based on the documentation."
+   }
+  ],
+  "input_tokens": 10020,
+  "output_tokens": 436,
+  "seconds": 134.5,
+  "model": "qwen2.5-coder:7b",
+  "context": {
+   "symbols": [
+    "SarvamHttpTTSService",
+    "InputParams",
+    "__init__",
+    "SarvamTTSService",
+    "InputParams",
+    "__init__"
+   ],
+   "candidates": 24,
+   "kept": 6,
+   "context_tokens": 5947
+  },
+  "dropped": 0
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 919,
+  "output_tokens": 6
+ },
+ "location_hits": 1,
+ "wall_seconds": 139.3,
+ "judge_v1": {
+  "matches": [],
+  "input_tokens": 937,
+  "output_tokens": 6
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "task_id": "firebase-android-sdk__7617",
+ "repo": "firebase/firebase-android-sdk",
+ "difficulty": "Type2_Contextual",
+ "language": "Java",
+ "mode": "diff_plus_context",
+ "n_human": 0,
+ "review": {
+  "comments": [
+   {
+    "file": "firebase-dataconnect/testutil/src/main/kotlin/com/google/firebase/dataconnect/testutil/DataConnectPathSegmentTestExts.kt",
+    "line": 82,
+    "severity": "bug",
+    "body": "The `withAddedPathSegment` function should not use `removeLastOrNull()` as it can throw an `IndexOutOfBoundsException` if the list is empty."
+   },
+   {
+    "file": "firebase-dataconnect/testutil/src/main/kotlin/com/google/firebase/dataconnect/testutil/property/arbitrary/proto.kt",
+    "line": 300,
+    "severity": "bug",
+    "body": "The `withAppendedStructKey` and `withAppendedListIndex` functions should be renamed to `withAddedField` and `withAddedListIndex` to match the new naming convention."
+   },
+   {
+    "file": "firebase-dataconnect/testutil/src/main/kotlin/com/google/firebase/dataconnect/testutil/property/arbitrary/proto.kt",
+    "line": 300,
+    "severity": "bug",
+    "body": "The `withAppendedStructKey` and `withAppendedListIndex` functions should be renamed to `withAddedField` and `withAddedListIndex` to match the new naming convention."
+   },
+   {
+    "file": "firebase-dataconnect/testutil/src/main/kotlin/com/google/firebase/dataconnect/testutil/property/arbitrary/proto.kt",
+    "line": 300,
+    "severity": "bug",
+    "body": "The `withAppendedStructKey` and `withAppendedListIndex` functions should be renamed to `withAddedField` and `withAddedListIndex` to match the new naming convention."
+   },
+   {
+    "file": "firebase-dataconnect/testutil/src/main/kotlin/com/google/firebase/dataconnect/testutil/property/arbitrary/proto.kt",
+    "line": 300,
+    "severity": "bug",
+    "body": "The `withAppendedStructKey` and `withAppendedListIndex` functions should be renamed to `withAddedField` and `withAddedListIndex` to match the new naming convention."
+   },
+   {
+    "file": "firebase-dataconnect/testutil/src/main/kotlin/com/google/firebase/dataconnect/testutil/property/arbitrary/proto.kt",
+    "line": 300,
+    "severity": "bug",
+    "body": "The `withAppendedStructKey` and `withAppendedListIndex` functions should be renamed to `withAddedField` and `withAddedListIndex` to match the new naming convention."
+   }
+  ],
+  "input_tokens": 11947,
+  "output_tokens": 566,
+  "seconds": 146.2,
+  "model": "qwen2.5-coder:7b",
+  "context": {
+   "symbols": [],
+   "candidates": 9,
+   "kept": 8,
+   "context_tokens": 2066
+  },
+  "dropped": 0
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 583,
+  "output_tokens": 65
+ },
+ "location_hits": 0,
+ "wall_seconds": 152.6,
+ "judge_v1": {
+  "matches": [],
+  "input_tokens": 886,
+  "output_tokens": 6
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "task_id": "prowler__9865",
+ "repo": "prowler-cloud/prowler",
+ "difficulty": "Type3_Latent_Candidate",
+ "language": "Python",
+ "mode": "diff_plus_context",
+ "n_human": 4,
+ "review": {
+  "comments": [
+   {
+    "file": "prowler/providers/aws/services/rds/rds_instance_extended_support/rds_instance_extended_support.py",
+    "line": 20,
+    "severity": "bug",
+    "body": "The comment 'EngineLifecycleSupport can be absent when Extended Support is not applicable.' is incorrect. The attribute is always present, but it may be None."
+   },
+   {
+    "file": "prowler/providers/aws/services/rds/rds_instance_extended_support/rds_instance_extended_support.py",
+    "line": 22,
+    "severity": "bug",
+    "body": "The check should pass if `lifecycle_support` is None, as it indicates Extended Support is not applicable."
+   },
+   {
+    "file": "prowler/providers/aws/services/rds/rds_instance_extended_support/rds_instance_extended_support.py",
+    "line": 23,
+    "severity": "bug",
+    "body": "The check should return a warning or skip the instance if `lifecycle_support` is None, as it indicates Extended Support is not applicable."
+   },
+   {
+    "file": "prowler/providers/aws/services/rds/rds_instance_extended_support/rds_instance_extended_support.py",
+    "line": 27,
+    "severity": "bug",
+    "body": "The check should return a warning or skip the instance if `lifecycle_support` is None, as it indicates Extended Support is not applicable."
+   },
+   {
+    "file": "prowler/providers/aws/services/rds/rds_instance_extended_support/rds_instance_extended_support.py",
+    "line": 32,
+    "severity": "bug",
+    "body": "The check should return a warning or skip the instance if `lifecycle_support` is None, as it indicates Extended Support is not applicable."
+   },
+   {
+    "file": "prowler/providers/aws/services/rds/rds_instance_extended_support/rds_instance_extended_support.py",
+    "line": 37,
+    "severity": "bug",
+    "body": "The check should return a warning or skip the instance if `lifecycle_support` is None, as it indicates Extended Support is not applicable."
+   }
+  ],
+  "input_tokens": 10670,
+  "output_tokens": 469,
+  "seconds": 130.7,
+  "model": "qwen2.5-coder:7b",
+  "context": {
+   "symbols": [
+    "rds_instance_extended_support",
+    "execute",
+    "_describe_db_instances",
+    "DBInstance",
+    "mock_make_api_call",
+    "Test_rds_instance_extended_support",
+    "test_rds_no_instances",
+    "test_rds_instance_not_enrolled_in_extended_support",
+    "test_rds_instance_enrolled_in_extended_support"
+   ],
+   "candidates": 45,
+   "kept": 11,
+   "context_tokens": 5938
+  },
+  "dropped": 0
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 711,
+  "output_tokens": 6
+ },
+ "location_hits": 0,
+ "wall_seconds": 144.3,
+ "judge_v1": {
+  "matches": [],
+  "input_tokens": 768,
+  "output_tokens": 6
+ }
+}

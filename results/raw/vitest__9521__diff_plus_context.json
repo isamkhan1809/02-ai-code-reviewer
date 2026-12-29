@@ -1,0 +1,72 @@
+{
+ "task_id": "vitest__9521",
+ "repo": "vitest-dev/vitest",
+ "difficulty": "Type1_Direct",
+ "language": "TypeScript",
+ "mode": "diff_plus_context",
+ "n_human": 3,
+ "review": {
+  "comments": [
+   {
+    "file": "packages/vitest/src/node/cli/cli-config.ts",
+    "line": 321,
+    "severity": "bug",
+    "body": "The `transform` function should handle the case when `value` is a boolean directly, without converting it to a string first."
+   },
+   {
+    "file": "packages/vitest/src/node/core.ts",
+    "line": 753,
+    "severity": "bug",
+    "body": "The `onTestRunStart` method should be called before the `generateCoverage` method to ensure that the `changedFiles` are set before coverage is generated."
+   },
+   {
+    "file": "packages/vitest/src/node/core.ts",
+    "line": 885,
+    "severity": "bug",
+    "body": "The `onTestRunStart` method should be called before the `generateCoverage` method to ensure that the `changedFiles` are set before coverage is generated."
+   },
+   {
+    "file": "packages/vitest/src/node/coverage.ts",
+    "line": 175,
+    "severity": "bug",
+    "body": "The `isIncluded` method should handle the case when `this.changedFiles` is `undefined` to avoid a potential `TypeError`."
+   }
+  ],
+  "input_tokens": 13307,
+  "output_tokens": 356,
+  "seconds": 166.3,
+  "model": "qwen2.5-coder:7b",
+  "context": {
+   "symbols": [
+    "transform",
+    "resolveConfig",
+    "start",
+    "mergeReports",
+    "runFiles",
+    "isIncluded",
+    "getUntestedFilesByRoot",
+    "onTestRunStart",
+    "BaseCoverageProvider",
+    "CoverageProvider",
+    "BaseCoverageOptions",
+    "CustomProviderOptions"
+   ],
+   "candidates": 83,
+   "kept": 11,
+   "context_tokens": 5981
+  },
+  "dropped": 1
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 500,
+  "output_tokens": 6
+ },
+ "location_hits": 0,
+ "wall_seconds": 171.7,
+ "judge_v1": {
+  "matches": [],
+  "input_tokens": 628,
+  "output_tokens": 6
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "task_id": "prowler__9865",
+ "repo": "prowler-cloud/prowler",
+ "difficulty": "Type3_Latent_Candidate",
+ "language": "Python",
+ "mode": "diff_only",
+ "n_human": 4,
+ "review": {
+  "comments": [
+   {
+    "file": "tests/providers/aws/services/rds/rds_instance_extended_support/rds_instance_extended_support_test.py",
+    "line": 27,
+    "severity": "bug",
+    "body": "The mock for `DescribeDBInstances` should handle cases where `EngineLifecycleSupport` is not present, as it can be absent when Extended Support is not applicable."
+   },
+   {
+    "file": "prowler/providers/aws/services/rds/rds_instance_extended_support/rds_instance_extended_support.py",
+    "line": 20,
+    "severity": "bug",
+    "body": "The attribute `engine_lifecycle_support` should be accessed using `getattr` to avoid an AttributeError if the attribute is not present."
+   },
+   {
+    "file": "prowler/providers/aws/services/rds/rds_instance_extended_support/rds_instance_extended_support.py",
+    "line": 23,
+    "severity": "bug",
+    "body": "The check should handle cases where `EngineLifecycleSupport` is not present, as it can be absent when Extended Support is not applicable."
+   },
+   {
+    "file": "prowler/providers/aws/services/rds/rds_instance_extended_support/rds_instance_extended_support.py",
+    "line": 26,
+    "severity": "bug",
+    "body": "The check should handle cases where `EngineLifecycleSupport` is not present, as it can be absent when Extended Support is not applicable."
+   },
+   {
+    "file": "prowler/providers/aws/services/rds/rds_instance_extended_support/rds_instance_extended_support.py",
+    "line": 29,
+    "severity": "bug",
+    "body": "The check should handle cases where `EngineLifecycleSupport` is not present, as it can be absent when Extended Support is not applicable."
+   },
+   {
+    "file": "prowler/providers/aws/services/rds/rds_instance_extended_support/rds_instance_extended_support.py",
+    "line": 32,
+    "severity": "bug",
+    "body": "The check should handle cases where `EngineLifecycleSupport` is not present, as it can be absent when Extended Support is not applicable."
+   }
+  ],
+  "input_tokens": 4788,
+  "output_tokens": 470,
+  "seconds": 77.8,
+  "model": "qwen2.5-coder:7b",
+  "context": null,
+  "dropped": 0
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 2031,
+  "output_tokens": 321
+ },
+ "location_hits": 0,
+ "wall_seconds": 93.8,
+ "judge_v1": {
+  "matches": [
+   {
+    "human": "c_1",
+    "bot": 0
+   },
+   {
+    "human": "c_2",
+    "bot": 1
+   },
+   {
+    "human": "c_3",
+    "bot": 2
+   },
+   {
+    "human": "c_4",
+    "bot": 3
+   },
+   {
+    "human": "c_5",
+    "bot": 4
+   },
+   {
+    "human": "c_6",
+    "bot": 5
+   }
+  ],
+  "input_tokens": 770,
+  "output_tokens": 130
+ }
+}

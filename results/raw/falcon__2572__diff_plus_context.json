@@ -1,0 +1,92 @@
+{
+ "task_id": "falcon__2572",
+ "repo": "falconry/falcon",
+ "difficulty": "Type3_Latent_Candidate",
+ "language": "Python",
+ "mode": "diff_plus_context",
+ "n_human": 6,
+ "review": {
+  "comments": [
+   {
+    "file": "tests/test_testing.py",
+    "line": 239,
+    "severity": "bug",
+    "body": "The test `test_deprecated_redirected` is redundant and can be removed since the functionality is already covered by the deprecation warning test."
+   },
+   {
+    "file": "falcon/testing/helpers.py",
+    "line": 1362,
+    "severity": "bug",
+    "body": "The deprecation warning in the docstring is redundant since it's already mentioned in the function signature."
+   },
+   {
+    "file": "tests/test_cmd_inspect_app.py",
+    "line": 168,
+    "severity": "bug",
+    "body": "The use of `contextlib.redirect_stdout` instead of `redirected` in `test_routes_only` is incorrect. The `redirected` context manager should be used to capture both stdout and stderr."
+   },
+   {
+    "file": "tests/test_cmd_inspect_app.py",
+    "line": 183,
+    "severity": "bug",
+    "body": "The use of `contextlib.redirect_stdout` instead of `redirected` in `test_inspect` is incorrect. The `redirected` context manager should be used to capture both stdout and stderr."
+   },
+   {
+    "file": "tests/test_cmd_inspect_app.py",
+    "line": 198,
+    "severity": "bug",
+    "body": "The use of `contextlib.redirect_stderr` instead of `redirected` in `test_route_main` is incorrect. The `redirected` context manager should be used to capture both stdout and stderr."
+   }
+  ],
+  "input_tokens": 4306,
+  "output_tokens": 366,
+  "seconds": 71.3,
+  "model": "qwen2.5-coder:7b",
+  "context": {
+   "symbols": [
+    "redirected",
+    "test_inspect",
+    "test_route_main",
+    "test_routes_only",
+    "test_deprecated_redirected"
+   ],
+   "candidates": 14,
+   "kept": 14,
+   "context_tokens": 2142
+  },
+  "dropped": 0
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 1250,
+  "output_tokens": 172
+ },
+ "location_hits": 0,
+ "wall_seconds": 82.9,
+ "judge_v1": {
+  "matches": [
+   {
+    "human": "c_1",
+    "bot": 0
+   },
+   {
+    "human": "c_2",
+    "bot": 1
+   },
+   {
+    "human": "c_3",
+    "bot": 2
+   },
+   {
+    "human": "c_3",
+    "bot": 3
+   },
+   {
+    "human": "c_3",
+    "bot": 4
+   }
+  ],
+  "input_tokens": 646,
+  "output_tokens": 85
+ }
+}

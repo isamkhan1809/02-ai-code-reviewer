@@ -1,0 +1,91 @@
+{
+ "task_id": "dask__12106",
+ "repo": "dask/dask",
+ "difficulty": "Type2_Contextual",
+ "language": "Python",
+ "mode": "diff_only",
+ "n_human": 3,
+ "review": {
+  "comments": [
+   {
+    "file": "dask/array/core.py",
+    "line": 3906,
+    "severity": "bug",
+    "body": "The code raises a `PerformanceWarning` and breaks the loop on the first axis where the chunk size is not a multiple of the shard size. This means that if there are multiple axes with misaligned chunk sizes, only the first one will cause an error, and the rest will be ignored."
+   },
+   {
+    "file": "dask/array/core.py",
+    "line": 3918,
+    "severity": "bug",
+    "body": "The `PerformanceWarning` message suggests setting the `array.chunk-size` configuration parameter to the size of a single on-disk chunk in bytes. However, this value is not necessarily the size of a single shard, which could lead to confusion and incorrect configuration."
+   },
+   {
+    "file": "dask/array/core.py",
+    "line": 3921,
+    "severity": "bug",
+    "body": "The `PerformanceWarning` is raised inside a loop that checks each axis. If the first axis is misaligned, the warning is raised and the loop breaks, but the array is still rechunked to the `dask_write_chunks` regardless of the warning. This could lead to unexpected behavior."
+   },
+   {
+    "file": "dask/array/core.py",
+    "line": 3924,
+    "severity": "bug",
+    "body": "The `arr.rechunk(dask_write_chunks)` line is outside the loop, so it will only rechunk the array to the `dask_write_chunks` if the first axis is misaligned. If the first axis is not misaligned, the array will not be rechunked, which could lead to data loss."
+   },
+   {
+    "file": "dask/array/core.py",
+    "line": 3929,
+    "severity": "bug",
+    "body": "The `chunks` variable is calculated using `dask_write_chunks`, but the `arr.rechunk(chunks)` line uses `old_chunks`. This could lead to incorrect chunking if the `old_chunks` are not the same as the `dask_write_chunks`."
+   },
+   {
+    "file": "dask/array/core.py",
+    "line": 3932,
+    "severity": "bug",
+    "body": "The `new_blockdim` function is called with `dask_write_chunks`, but the `arr.rechunk(chunks)` line uses `old_chunks`. This could lead to incorrect chunking if the `old_chunks` are not the same as the `dask_write_chunks`."
+   }
+  ],
+  "input_tokens": 2893,
+  "output_tokens": 580,
+  "seconds": 65.3,
+  "model": "qwen2.5-coder:7b",
+  "context": null,
+  "dropped": 0
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 1201,
+  "output_tokens": 102
+ },
+ "location_hits": 1,
+ "wall_seconds": 77.7,
+ "judge_v1": {
+  "matches": [
+   {
+    "human": "c_1",
+    "bot": 0
+   },
+   {
+    "human": "c_2",
+    "bot": 1
+   },
+   {
+    "human": "c_3",
+    "bot": 2
+   },
+   {
+    "human": "c_4",
+    "bot": 3
+   },
+   {
+    "human": "c_5",
+    "bot": 4
+   },
+   {
+    "human": "c_5",
+    "bot": 5
+   }
+  ],
+  "input_tokens": 789,
+  "output_tokens": 100
+ }
+}

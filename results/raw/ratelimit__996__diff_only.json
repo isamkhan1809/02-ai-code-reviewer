@@ -1,0 +1,66 @@
+{
+ "task_id": "ratelimit__996",
+ "repo": "envoyproxy/ratelimit",
+ "difficulty": "Type2_Contextual",
+ "language": "Go",
+ "mode": "diff_only",
+ "n_human": 2,
+ "review": {
+  "comments": [
+   {
+    "file": "test/config/config_test.go",
+    "line": 1004,
+    "severity": "bug",
+    "body": "The test should assert that the `value_to_metric` flag is correctly applied to the `route` descriptor, but it currently only checks the `http_method` descriptor."
+   },
+   {
+    "file": "test/config/config_test.go",
+    "line": 1012,
+    "severity": "bug",
+    "body": "The test should assert that the `value_to_metric` flag is correctly applied to the `subject_id` descriptor, but it currently only checks the `http_method` descriptor."
+   },
+   {
+    "file": "test/config/config_test.go",
+    "line": 1020,
+    "severity": "bug",
+    "body": "The test should assert that the `value_to_metric` flag is correctly applied to the `k2` descriptor, but it currently only checks the `k1` descriptor."
+   },
+   {
+    "file": "test/config/config_test.go",
+    "line": 1028,
+    "severity": "bug",
+    "body": "The test should assert that the `value_to_metric` flag is correctly applied to the `k3` descriptor, but it currently only checks the `k1` and `k2` descriptors."
+   },
+   {
+    "file": "test/config/config_test.go",
+    "line": 1036,
+    "severity": "bug",
+    "body": "The test should assert that the `value_to_metric` flag is correctly applied to the `k2` descriptor, but it currently only checks the `k1` descriptor."
+   },
+   {
+    "file": "test/config/config_test.go",
+    "line": 1044,
+    "severity": "bug",
+    "body": "The test should assert that the `value_to_metric` flag is correctly applied to the `k3` descriptor, but it currently only checks the `k1` and `k2` descriptors."
+   }
+  ],
+  "input_tokens": 11889,
+  "output_tokens": 451,
+  "seconds": 137.3,
+  "model": "qwen2.5-coder:7b",
+  "context": null,
+  "dropped": 0
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 659,
+  "output_tokens": 6
+ },
+ "location_hits": 0,
+ "wall_seconds": 141.7,
+ "judge_v1": {
+  "matches": [],
+  "input_tokens": 625,
+  "output_tokens": 6
+ }
+}

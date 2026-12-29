@@ -1,0 +1,14 @@
+{
+  "name": "my-ai-code-reviewer",
+  "url": "https://github.com/isamkhan1809/02-ai-code-reviewer",
+  "hook_attributes": {
+    "url": "https://smee.io/REPLACE-WITH-YOUR-CHANNEL"
+  },
+  "public": false,
+  "default_permissions": {
+    "pull_requests": "write",
+    "contents": "read",
+    "metadata": "read"
+  },
+  "default_events": ["pull_request"]
+}

@@ -1,0 +1,82 @@
+{
+ "task_id": "espnet__6248",
+ "repo": "espnet/espnet",
+ "difficulty": "Type3_Latent_Candidate",
+ "language": "Python",
+ "mode": "diff_plus_context",
+ "n_human": 0,
+ "review": {
+  "comments": [
+   {
+    "file": "egs2/ipapack_plus/s2t1/force_align.py",
+    "line": 128,
+    "severity": "bug",
+    "body": "The `time_hop` parameter is not used in the function. It should be used to calculate the start and end times in milliseconds."
+   },
+   {
+    "file": "egs2/ipapack_plus/s2t1/force_align.py",
+    "line": 144,
+    "severity": "bug",
+    "body": "The `align_label_spans` variable is not defined. It should be `align_label_spans = model.s2t_model.forced_align(**batch)`."
+   },
+   {
+    "file": "egs2/ipapack_plus/s2t1/force_align.py",
+    "line": 146,
+    "severity": "bug",
+    "body": "The `align_label_spans` variable is not defined. It should be `align_label_spans = model.s2t_model.forced_align(**batch)`."
+   },
+   {
+    "file": "egs2/ipapack_plus/s2t1/force_align.py",
+    "line": 148,
+    "severity": "bug",
+    "body": "The `align_label_spans` variable is not defined. It should be `align_label_spans = model.s2t_model.forced_align(**batch)`."
+   },
+   {
+    "file": "egs2/ipapack_plus/s2t1/force_align.py",
+    "line": 150,
+    "severity": "bug",
+    "body": "The `align_label_spans` variable is not defined. It should be `align_label_spans = model.s2t_model.forced_align(**batch)`."
+   },
+   {
+    "file": "egs2/ipapack_plus/s2t1/force_align.py",
+    "line": 152,
+    "severity": "bug",
+    "body": "The `align_label_spans` variable is not defined. It should be `align_label_spans = model.s2t_model.forced_align(**batch)`."
+   }
+  ],
+  "input_tokens": 12802,
+  "output_tokens": 478,
+  "seconds": 169.1,
+  "model": "qwen2.5-coder:7b",
+  "context": {
+   "symbols": [
+    "load_model",
+    "prepare_speech",
+    "prepare_text",
+    "forced_align",
+    "CTC",
+    "forced_align",
+    "forced_align",
+    "ESPnetS2TModel",
+    "test_ctc_forced_align",
+    "test_espnet_model_forced_align"
+   ],
+   "candidates": 46,
+   "kept": 13,
+   "context_tokens": 5941
+  },
+  "dropped": 0
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 495,
+  "output_tokens": 305
+ },
+ "location_hits": 0,
+ "wall_seconds": 177.2,
+ "judge_v1": {
+  "matches": [],
+  "input_tokens": 725,
+  "output_tokens": 6
+ }
+}

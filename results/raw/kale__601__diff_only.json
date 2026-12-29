@@ -1,0 +1,60 @@
+{
+ "task_id": "kale__601",
+ "repo": "kubeflow/kale",
+ "difficulty": "Type3_Latent_Candidate",
+ "language": "Python",
+ "mode": "diff_only",
+ "n_human": 2,
+ "review": {
+  "comments": [
+   {
+    "file": "labextension/src/widgets/deploys-progress/DeployProgress.tsx",
+    "line": 172,
+    "severity": "bug",
+    "body": "The `fileName` should include the file extension to ensure the correct file type is downloaded."
+   },
+   {
+    "file": "labextension/src/widgets/deploys-progress/DeployProgress.tsx",
+    "line": 174,
+    "severity": "bug",
+    "body": "The `blob` type should be explicitly set to 'text/plain' to avoid potential issues with different browsers."
+   },
+   {
+    "file": "labextension/src/widgets/deploys-progress/DeployProgress.tsx",
+    "line": 180,
+    "severity": "bug",
+    "body": "The `URL.revokeObjectURL(url)` call should be inside a `finally` block to ensure it runs even if an error occurs during the download process."
+   },
+   {
+    "file": "backend/kale/rpc/nb.py",
+    "line": 122,
+    "severity": "bug",
+    "body": "The `script_content` should be encoded in UTF-8 to ensure it is correctly handled by the frontend."
+   },
+   {
+    "file": "labextension/src/lib/Commands.ts",
+    "line": 288,
+    "severity": "bug",
+    "body": "The `compiledContent` should be passed as a property to the `Commands` class to ensure it is available when needed."
+   }
+  ],
+  "input_tokens": 1413,
+  "output_tokens": 338,
+  "seconds": 41.7,
+  "model": "qwen2.5-coder:7b",
+  "context": null,
+  "dropped": 0
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 458,
+  "output_tokens": 6
+ },
+ "location_hits": 0,
+ "wall_seconds": 45.6,
+ "judge_v1": {
+  "matches": [],
+  "input_tokens": 424,
+  "output_tokens": 6
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "task_id": "metaflow__2653",
+ "repo": "Netflix/metaflow",
+ "difficulty": "Type3_Latent_Candidate",
+ "language": "Python",
+ "mode": "diff_plus_context",
+ "n_human": 3,
+ "review": {
+  "comments": [
+   {
+    "file": "metaflow/runner/utils.py",
+    "line": 133,
+    "severity": "bug",
+    "body": "The comment about POSIX guarantee is incorrect. POSIX does not guarantee that a blocking read will return 0 only after the writer closes and all kernel buffers are drained. This can lead to false positives."
+   },
+   {
+    "file": "metaflow/runner/utils.py",
+    "line": 142,
+    "severity": "bug",
+    "body": "The check for `not chunk` will always be true when the reader process exits, regardless of whether the writer has closed the pipe. This will cause an infinite loop."
+   },
+   {
+    "file": "metaflow/runner/utils.py",
+    "line": 152,
+    "severity": "bug",
+    "body": "The comment about MacOS is outdated. The issue has been fixed in newer versions of MacOS. This comment should be removed."
+   },
+   {
+    "file": "metaflow/runner/utils.py",
+    "line": 155,
+    "severity": "bug",
+    "body": "The comment about MacOS is outdated. The issue has been fixed in newer versions of MacOS. This comment should be removed."
+   },
+   {
+    "file": "metaflow/runner/utils.py",
+    "line": 158,
+    "severity": "bug",
+    "body": "The comment about MacOS is outdated. The issue has been fixed in newer versions of MacOS. This comment should be removed."
+   }
+  ],
+  "input_tokens": 2850,
+  "output_tokens": 340,
+  "seconds": 47.8,
+  "model": "qwen2.5-coder:7b",
+  "context": {
+   "symbols": [
+    "read_from_fifo_when_ready"
+   ],
+   "candidates": 4,
+   "kept": 4,
+   "context_tokens": 1298
+  },
+  "dropped": 0
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 518,
+  "output_tokens": 6
+ },
+ "location_hits": 2,
+ "wall_seconds": 51.6,
+ "judge_v1": {
+  "matches": [],
+  "input_tokens": 484,
+  "output_tokens": 6
+ }
+}

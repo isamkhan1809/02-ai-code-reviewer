@@ -1,0 +1,60 @@
+{
+ "task_id": "vitest__9521",
+ "repo": "vitest-dev/vitest",
+ "difficulty": "Type1_Direct",
+ "language": "TypeScript",
+ "mode": "diff_only",
+ "n_human": 3,
+ "review": {
+  "comments": [
+   {
+    "file": "packages/vitest/src/node/coverage.ts",
+    "line": 175,
+    "severity": "bug",
+    "body": "The `changedFiles` check should be done before the `included` check to avoid including files that are not changed."
+   },
+   {
+    "file": "packages/vitest/src/node/coverage.ts",
+    "line": 201,
+    "severity": "bug",
+    "body": "The `changedFiles` check should be done before the `included` check to avoid including files that are not changed."
+   },
+   {
+    "file": "packages/vitest/src/node/coverage.ts",
+    "line": 334,
+    "severity": "bug",
+    "body": "The `changedFiles` check should be done before the `included` check to avoid including files that are not changed."
+   },
+   {
+    "file": "packages/vitest/src/node/coverage.ts",
+    "line": 341,
+    "severity": "bug",
+    "body": "The `changedFiles` check should be done before the `included` check to avoid including files that are not changed."
+   },
+   {
+    "file": "packages/vitest/src/node/cli/cli-config.ts",
+    "line": 314,
+    "severity": "bug",
+    "body": "The `transform` function should handle invalid input values more gracefully, such as by throwing an error or logging a warning."
+   }
+  ],
+  "input_tokens": 5990,
+  "output_tokens": 326,
+  "seconds": 64.8,
+  "model": "qwen2.5-coder:7b",
+  "context": null,
+  "dropped": 0
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 520,
+  "output_tokens": 6
+ },
+ "location_hits": 0,
+ "wall_seconds": 70.9,
+ "judge_v1": {
+  "matches": [],
+  "input_tokens": 648,
+  "output_tokens": 6
+ }
+}

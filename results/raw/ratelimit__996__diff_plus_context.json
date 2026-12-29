@@ -1,0 +1,47 @@
+{
+ "task_id": "ratelimit__996",
+ "repo": "envoyproxy/ratelimit",
+ "difficulty": "Type2_Contextual",
+ "language": "Go",
+ "mode": "diff_plus_context",
+ "n_human": 2,
+ "review": {
+  "comments": [],
+  "input_tokens": 8194,
+  "output_tokens": 20,
+  "seconds": 60.3,
+  "model": "qwen2.5-coder:7b",
+  "context": {
+   "symbols": [
+    "GetLimit",
+    "loadConfig",
+    "loadDescriptors",
+    "TestValueToMetric_UsesRuntimeValuesInStats",
+    "TestValueToMetric_DefaultKeyIncludesValueAtThatLevel",
+    "TestValueToMetric_MidLevelOnly",
+    "TestValueToMetric_NoFlag_Unchanged",
+    "TestValueToMetric_DoesNotOverrideDetailedMetric",
+    "TestValueToMetric_WithConfiguredValues",
+    "TestValueToMetric_WithWildcard",
+    "TestValueToMetric_WithEmptyValue",
+    "TestValueToMetric_FullKeyMatchesStatsKey"
+   ],
+   "candidates": 24,
+   "kept": 15,
+   "context_tokens": 5986
+  },
+  "dropped": 0
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "location_hits": 0,
+ "wall_seconds": 61.4,
+ "judge_v1": {
+  "matches": [],
+  "input_tokens": 0,
+  "output_tokens": 0
+ }
+}

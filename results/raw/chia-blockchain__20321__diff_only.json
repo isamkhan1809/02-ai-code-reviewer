@@ -1,0 +1,66 @@
+{
+ "task_id": "chia-blockchain__20321",
+ "repo": "Chia-Network/chia-blockchain",
+ "difficulty": "Type2_Contextual",
+ "language": "Python",
+ "mode": "diff_only",
+ "n_human": 0,
+ "review": {
+  "comments": [
+   {
+    "file": "chia/wallet/wallet_rpc_api.py",
+    "line": 1512,
+    "severity": "bug",
+    "body": "The comment 'opportunity to raise' is misleading. The code does not actually raise an exception if the wallet is not found."
+   },
+   {
+    "file": "chia/wallet/wallet_rpc_api.py",
+    "line": 2012,
+    "severity": "bug",
+    "body": "The comment 'opportunity to raise' is misleading. The code does not actually raise an exception if the wallet is not found."
+   },
+   {
+    "file": "chia/wallet/wallet_request_types.py",
+    "line": 1472,
+    "severity": "bug",
+    "body": "The function `cat_discrepancy_validation` should raise a `ValueError` if any of the parameters are `None`, not just if all are `None`."
+   },
+   {
+    "file": "chia/wallet/wallet_request_types.py",
+    "line": 1961,
+    "severity": "bug",
+    "body": "The property `cat_discrepancy` in `CreateSignedTransaction` should raise a `ValueError` if any of the parameters are `None`, not just if all are `None`."
+   },
+   {
+    "file": "chia/_tests/wallet/rpc/test_wallet_rpc.py",
+    "line": 1225,
+    "severity": "bug",
+    "body": "The test case should not use an empty list for `additions`. This will cause the transaction to fail because there are no outputs."
+   },
+   {
+    "file": "chia/_tests/wallet/rpc/test_wallet_rpc.py",
+    "line": 1247,
+    "severity": "bug",
+    "body": "The test case should not use an empty list for `additions`. This will cause the transaction to fail because there are no outputs."
+   }
+  ],
+  "input_tokens": 4093,
+  "output_tokens": 437,
+  "seconds": 79.8,
+  "model": "qwen2.5-coder:7b",
+  "context": null,
+  "dropped": 0
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 458,
+  "output_tokens": 505
+ },
+ "location_hits": 0,
+ "wall_seconds": 85.2,
+ "judge_v1": {
+  "matches": [],
+  "input_tokens": 424,
+  "output_tokens": 40
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "task_id": "pipecat__3410",
+ "repo": "pipecat-ai/pipecat",
+ "difficulty": "Type1_Direct",
+ "language": "Python",
+ "mode": "diff_only",
+ "n_human": 2,
+ "review": {
+  "comments": [
+   {
+    "file": "src/pipecat/transports/websocket/fastapi.py",
+    "line": 499,
+    "severity": "bug",
+    "body": "The `packet_bytes` variable is assigned but never used. This line can be removed."
+   },
+   {
+    "file": "src/pipecat/transports/websocket/fastapi.py",
+    "line": 504,
+    "severity": "bug",
+    "body": "The `payload` variable is assigned but never used. This line can be removed."
+   },
+   {
+    "file": "src/pipecat/transports/websocket/fastapi.py",
+    "line": 507,
+    "severity": "bug",
+    "body": "The `del self._audio_send_buffer[:packet_bytes]` line should be `del self._audio_send_buffer[:packet_bytes]` to correctly remove the sent chunk from the buffer."
+   },
+   {
+    "file": "src/pipecat/transports/websocket/fastapi.py",
+    "line": 510,
+    "severity": "bug",
+    "body": "The `await self._client.send(chunk)` line should be `await self._client.send(chunk)` to correctly send the chunk."
+   },
+   {
+    "file": "src/pipecat/transports/websocket/fastapi.py",
+    "line": 512,
+    "severity": "bug",
+    "body": "The `return` statement is unnecessary after the `await self._client.send(chunk)` line."
+   }
+  ],
+  "input_tokens": 3881,
+  "output_tokens": 338,
+  "seconds": 43.3,
+  "model": "qwen2.5-coder:7b",
+  "context": null,
+  "dropped": 0
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 522,
+  "output_tokens": 6
+ },
+ "location_hits": 0,
+ "wall_seconds": 46.0,
+ "judge_v1": {
+  "matches": [],
+  "input_tokens": 521,
+  "output_tokens": 6
+ }
+}

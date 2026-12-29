@@ -1,0 +1,61 @@
+{
+ "task_id": "spyder__25481",
+ "repo": "spyder-ide/spyder",
+ "difficulty": "Type1_Direct",
+ "language": "Python",
+ "mode": "diff_plus_context",
+ "n_human": 5,
+ "review": {
+  "comments": [
+   {
+    "file": "spyder/utils/windows.py",
+    "line": 56,
+    "severity": "bug",
+    "body": "The function should handle the case where `windll.shell32.SetCurrentProcessExplicitAppUserModelID` is not available, but it currently returns a string instead of raising an exception."
+   },
+   {
+    "file": "spyder/utils/windows.py",
+    "line": 57,
+    "severity": "bug",
+    "body": "The function should handle the case where `env_name` is an empty string, which could happen if the executable path is not as expected."
+   },
+   {
+    "file": "spyder/utils/windows.py",
+    "line": 51,
+    "severity": "suggestion",
+    "body": "The function should include a docstring for the `app_user_model_id` variable to explain what it represents."
+   },
+   {
+    "file": "spyder/utils/windows.py",
+    "line": 52,
+    "severity": "suggestion",
+    "body": "The function should include a docstring for the `env_name` variable to explain what it represents."
+   }
+  ],
+  "input_tokens": 1658,
+  "output_tokens": 387,
+  "seconds": 28.1,
+  "model": "qwen2.5-coder:7b",
+  "context": {
+   "symbols": [
+    "set_windows_appusermodelid"
+   ],
+   "candidates": 6,
+   "kept": 6,
+   "context_tokens": 697
+  },
+  "dropped": 2
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 609,
+  "output_tokens": 6
+ },
+ "location_hits": 0,
+ "wall_seconds": 32.6,
+ "judge_v1": {
+  "matches": [],
+  "input_tokens": 575,
+  "output_tokens": 6
+ }
+}

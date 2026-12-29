@@ -1,0 +1,66 @@
+{
+ "task_id": "spyder__25481",
+ "repo": "spyder-ide/spyder",
+ "difficulty": "Type1_Direct",
+ "language": "Python",
+ "mode": "diff_only",
+ "n_human": 5,
+ "review": {
+  "comments": [
+   {
+    "file": "spyder/utils/windows.py",
+    "line": 53,
+    "severity": "bug",
+    "body": "This will fail if the environment name contains non-alphanumeric characters, which is possible. Consider using a more robust method to extract the environment name."
+   },
+   {
+    "file": "spyder/utils/windows.py",
+    "line": 53,
+    "severity": "bug",
+    "body": "The environment name should be sanitized to ensure it's a valid identifier for the AppUserModelID."
+   },
+   {
+    "file": "spyder/utils/windows.py",
+    "line": 53,
+    "severity": "bug",
+    "body": "This logic assumes that the environment name is always available. What if the script is run in a non-standard environment where the environment name cannot be determined?"
+   },
+   {
+    "file": "spyder/utils/windows.py",
+    "line": 53,
+    "severity": "bug",
+    "body": "The current implementation does not handle the case where `__version__` is not a valid version string. This could lead to a `ValueError`."
+   },
+   {
+    "file": "spyder/utils/windows.py",
+    "line": 53,
+    "severity": "bug",
+    "body": "The function does not handle the case where `sys.executable` is not available or is not a valid path. This could lead to a `ValueError`."
+   },
+   {
+    "file": "spyder/utils/windows.py",
+    "line": 53,
+    "severity": "bug",
+    "body": "The function does not handle the case where `windll.shell32.SetCurrentProcessExplicitAppUserModelID` is not available. This could lead to a `TypeError`."
+   }
+  ],
+  "input_tokens": 891,
+  "output_tokens": 399,
+  "seconds": 31.2,
+  "model": "qwen2.5-coder:7b",
+  "context": null,
+  "dropped": 0
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 703,
+  "output_tokens": 6
+ },
+ "location_hits": 0,
+ "wall_seconds": 35.4,
+ "judge_v1": {
+  "matches": [],
+  "input_tokens": 669,
+  "output_tokens": 6
+ }
+}

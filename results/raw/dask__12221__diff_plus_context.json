@@ -1,0 +1,84 @@
+{
+ "task_id": "dask__12221",
+ "repo": "dask/dask",
+ "difficulty": "Type1_Direct",
+ "language": "Python",
+ "mode": "diff_plus_context",
+ "n_human": 2,
+ "review": {
+  "comments": [
+   {
+    "file": "dask/tests/test_system.py",
+    "line": 20,
+    "severity": "bug",
+    "body": "The assertion `count <= os.cpu_count()` is incorrect. `os.cpu_count()` can return `None` if the system does not support it, while `cpu_count()` always returns an integer."
+   },
+   {
+    "file": "dask/tests/test_system.py",
+    "line": 25,
+    "severity": "bug",
+    "body": "The test `test_cpu_affinity_psutil` should check that `cpu_count()` returns the correct value even if the system has fewer CPUs than the affinity set."
+   },
+   {
+    "file": "dask/tests/test_system.py",
+    "line": 44,
+    "severity": "bug",
+    "body": "The test `test_cpu_affinity_taskset` should check that `cpu_count()` returns the correct value even if the system has fewer CPUs than the affinity set."
+   },
+   {
+    "file": "dask/tests/test_system.py",
+    "line": 67,
+    "severity": "bug",
+    "body": "The test `test_cpu_count_arg` should check that `cpu_count()` returns the correct value even if the system has fewer CPUs than the count specified."
+   },
+   {
+    "file": "dask/tests/test_system.py",
+    "line": 108,
+    "severity": "bug",
+    "body": "The test `test_cpu_count_cgroups` should check that `cpu_count()` returns the correct value even if the system has fewer CPUs than the cgroup quota."
+   },
+   {
+    "file": "dask/tests/test_system.py",
+    "line": 135,
+    "severity": "bug",
+    "body": "The test `test_cpu_count_cgroups_v2` should check that `cpu_count()` returns the correct value even if the system has fewer CPUs than the cgroup quota."
+   }
+  ],
+  "input_tokens": 8371,
+  "output_tokens": 433,
+  "seconds": 103.6,
+  "model": "qwen2.5-coder:7b",
+  "context": {
+   "symbols": [
+    "cpu_count",
+    "test_cpu_count",
+    "test_cpu_affinity_psutil",
+    "test_cpu_affinity_taskset",
+    "test_cpu_count_arg",
+    "monkeypatch_cpu_count",
+    "cpu_count",
+    "sched_getaffinity",
+    "Process",
+    "cpu_affinity",
+    "test_cpu_count_cgroups",
+    "test_cpu_count_cgroups_v2"
+   ],
+   "candidates": 37,
+   "kept": 37,
+   "context_tokens": 4520
+  },
+  "dropped": 0
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 551,
+  "output_tokens": 6
+ },
+ "location_hits": 0,
+ "wall_seconds": 108.1,
+ "judge_v1": {
+  "matches": [],
+  "input_tokens": 542,
+  "output_tokens": 6
+ }
+}

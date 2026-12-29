@@ -1,0 +1,80 @@
+{
+ "task_id": "chia-blockchain__20321",
+ "repo": "Chia-Network/chia-blockchain",
+ "difficulty": "Type2_Contextual",
+ "language": "Python",
+ "mode": "diff_plus_context",
+ "n_human": 0,
+ "review": {
+  "comments": [
+   {
+    "file": "chia/wallet/wallet_request_types.py",
+    "line": 1472,
+    "severity": "bug",
+    "body": "The `cat_discrepancy_validation` function should raise a `ValueError` if `extra_delta` is not a valid integer. Currently, it will raise a `ValueError` if `extra_delta` is `None`, which is not the intended behavior."
+   },
+   {
+    "file": "chia/wallet/wallet_request_types.py",
+    "line": 1962,
+    "severity": "bug",
+    "body": "The `cat_discrepancy` property in `CreateSignedTransaction` should raise a `ValueError` if `extra_delta` is not a valid integer. Currently, it will raise a `ValueError` if `extra_delta` is `None`, which is not the intended behavior."
+   },
+   {
+    "file": "chia/wallet/wallet_rpc_api.py",
+    "line": 1511,
+    "severity": "bug",
+    "body": "The `send_transaction` method should validate the `address` parameter using `ensure_valid_address` instead of `is_valid_address`. The latter is not a standard function in the Chia codebase."
+   },
+   {
+    "file": "chia/wallet/wallet_rpc_api.py",
+    "line": 2013,
+    "severity": "bug",
+    "body": "The `cat_spend` method should validate the `inner_address` parameter using `ensure_valid_address` instead of `is_valid_address`. The latter is not a standard function in the Chia codebase."
+   },
+   {
+    "file": "chia/_tests/wallet/rpc/test_wallet_rpc.py",
+    "line": 1225,
+    "severity": "bug",
+    "body": "The `test_cat_endpoints` test should not include an empty `additions` list. This will cause a `ValueError` when calling `cat_spend`."
+   },
+   {
+    "file": "chia/_tests/wallet/rpc/test_wallet_rpc.py",
+    "line": 1247,
+    "severity": "bug",
+    "body": "The `test_cat_endpoints` test should not include an empty `additions` list. This will cause a `ValueError` when calling `cat_spend`."
+   }
+  ],
+  "input_tokens": 10945,
+  "output_tokens": 521,
+  "seconds": 151.6,
+  "model": "qwen2.5-coder:7b",
+  "context": {
+   "symbols": [
+    "test_cat_endpoints",
+    "CreateSignedTransaction",
+    "cat_discrepancy",
+    "cat_discrepancy_validation",
+    "cat_discrepancy",
+    "cat_spend",
+    "send_transaction",
+    "_generate_signed_transaction"
+   ],
+   "candidates": 39,
+   "kept": 29,
+   "context_tokens": 5974
+  },
+  "dropped": 0
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 542,
+  "output_tokens": 600
+ },
+ "location_hits": 0,
+ "wall_seconds": 162.8,
+ "judge_v1": {
+  "matches": [],
+  "input_tokens": 508,
+  "output_tokens": 100
+ }
+}

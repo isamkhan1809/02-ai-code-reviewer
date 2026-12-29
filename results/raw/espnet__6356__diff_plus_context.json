@@ -1,0 +1,69 @@
+{
+ "task_id": "espnet__6356",
+ "repo": "espnet/espnet",
+ "difficulty": "Type1_Direct",
+ "language": "Python",
+ "mode": "diff_plus_context",
+ "n_human": 0,
+ "review": {
+  "comments": [
+   {
+    "file": "espnet2/text/whisper_token_id_converter.py",
+    "line": 70,
+    "severity": "bug",
+    "body": "The code is adding the same special tokens twice when `additional_special_tokens` and `extra_special_tokens` are both available. This will cause duplicate tokens in the tokenizer."
+   },
+   {
+    "file": "espnet2/text/whisper_tokenizer.py",
+    "line": 92,
+    "severity": "bug",
+    "body": "The code is adding the same special tokens twice when `additional_special_tokens` and `extra_special_tokens` are both available. This will cause duplicate tokens in the tokenizer."
+   },
+   {
+    "file": "espnet2/ps2st/espnet_model.py",
+    "line": 24,
+    "severity": "bug",
+    "body": "The code is importing `no_init_weights` twice. This is unnecessary and can lead to confusion."
+   },
+   {
+    "file": "espnet2/ps2st/qwen2_scorer.py",
+    "line": 53,
+    "severity": "bug",
+    "body": "The code is using `past_kv.layers[0].get_seq_length()` which is not available in transformers v4. This will cause an error when using transformers v4."
+   },
+   {
+    "file": "espnet2/ps2st/qwen2_scorer.py",
+    "line": 54,
+    "severity": "bug",
+    "body": "The code is using `past_kv.layers[0].get_seq_length()` which is not available in transformers v4. This will cause an error when using transformers v4."
+   }
+  ],
+  "input_tokens": 5978,
+  "output_tokens": 379,
+  "seconds": 77.2,
+  "model": "qwen2.5-coder:7b",
+  "context": {
+   "symbols": [
+    "score",
+    "__init__",
+    "__init__"
+   ],
+   "candidates": 13,
+   "kept": 13,
+   "context_tokens": 3831
+  },
+  "dropped": 0
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 418,
+  "output_tokens": 298
+ },
+ "location_hits": 0,
+ "wall_seconds": 83.8,
+ "judge_v1": {
+  "matches": [],
+  "input_tokens": 689,
+  "output_tokens": 6
+ }
+}

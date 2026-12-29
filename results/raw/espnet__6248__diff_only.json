@@ -1,0 +1,75 @@
+{
+ "task_id": "espnet__6248",
+ "repo": "espnet/espnet",
+ "difficulty": "Type3_Latent_Candidate",
+ "language": "Python",
+ "mode": "diff_only",
+ "n_human": 0,
+ "review": {
+  "comments": [
+   {
+    "file": "egs2/ipapack_plus/s2t1/force_align.py",
+    "line": 123,
+    "severity": "bug",
+    "body": "The time hop calculation is incorrect. It should be based on the model's frame rate, not a fixed value."
+   },
+   {
+    "file": "egs2/ipapack_plus/s2t1/force_align.py",
+    "line": 138,
+    "severity": "bug",
+    "body": "The alignment spans should be merged based on the model's frame rate, not a fixed time hop."
+   },
+   {
+    "file": "espnet2/s2t/espnet_model.py",
+    "line": 157,
+    "severity": "bug",
+    "body": "The model should handle batch sizes greater than 1 for forced alignment."
+   },
+   {
+    "file": "espnet2/asr/ctc.py",
+    "line": 239,
+    "severity": "bug",
+    "body": "The forced alignment function should handle cases where the target sequence contains blank tokens."
+   },
+   {
+    "file": "test/espnet2/asr/test_ctc.py",
+    "line": 67,
+    "severity": "bug",
+    "body": "The test should check for the presence of blank tokens in the target sequence."
+   },
+   {
+    "file": "test/espnet2/asr/test_ctc.py",
+    "line": 70,
+    "severity": "bug",
+    "body": "The test should verify that the forced alignment function returns the correct shape for the alignment labels and scores."
+   }
+  ],
+  "input_tokens": 5585,
+  "output_tokens": 373,
+  "seconds": 97.5,
+  "model": "qwen2.5-coder:7b",
+  "context": null,
+  "dropped": 0
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 390,
+  "output_tokens": 6
+ },
+ "location_hits": 0,
+ "wall_seconds": 105.7,
+ "judge_v1": {
+  "matches": [
+   {
+    "human": "c_1",
+    "bot": 3
+   },
+   {
+    "human": "c_2",
+    "bot": 2
+   }
+  ],
+  "input_tokens": 620,
+  "output_tokens": 50
+ }
+}

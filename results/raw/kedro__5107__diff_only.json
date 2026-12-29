@@ -1,0 +1,60 @@
+{
+ "task_id": "kedro__5107",
+ "repo": "kedro-org/kedro",
+ "difficulty": "Type2_Contextual",
+ "language": "Python",
+ "mode": "diff_only",
+ "n_human": 13,
+ "review": {
+  "comments": [
+   {
+    "file": "docs/develop/vibe_coding_with_mcp.md",
+    "line": 14,
+    "severity": "bug",
+    "body": "The links for installing in Cursor and VS Code are incorrect. The URLs should point to the actual installation pages."
+   },
+   {
+    "file": "docs/develop/vibe_coding_with_mcp.md",
+    "line": 34,
+    "severity": "bug",
+    "body": "The JSON configuration for MCP is missing a comma after the `autoApprove` field."
+   },
+   {
+    "file": "docs/develop/vibe_coding_with_mcp.md",
+    "line": 66,
+    "severity": "bug",
+    "body": "The assistant should check if a virtual environment is active before proceeding with the conversion. The current step assumes a venv is already active."
+   },
+   {
+    "file": "docs/develop/vibe_coding_with_mcp.md",
+    "line": 77,
+    "severity": "bug",
+    "body": "The assistant should ensure that the latest version of Kedro is installed before proceeding with the conversion. The current step assumes Kedro is already installed."
+   },
+   {
+    "file": "docs/develop/vibe_coding_with_mcp.md",
+    "line": 80,
+    "severity": "bug",
+    "body": "The assistant should scaffold a Kedro project with `kedro new` only if the project does not already exist. The current step assumes the project does not exist."
+   }
+  ],
+  "input_tokens": 2927,
+  "output_tokens": 347,
+  "seconds": 43.6,
+  "model": "qwen2.5-coder:7b",
+  "context": null,
+  "dropped": 0
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 1093,
+  "output_tokens": 6
+ },
+ "location_hits": 0,
+ "wall_seconds": 51.8,
+ "judge_v1": {
+  "matches": [],
+  "input_tokens": 1226,
+  "output_tokens": 6
+ }
+}

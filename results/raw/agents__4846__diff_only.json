@@ -1,0 +1,36 @@
+{
+ "task_id": "agents__4846",
+ "repo": "livekit/agents",
+ "difficulty": "Type2_Contextual",
+ "language": "Python",
+ "mode": "diff_only",
+ "n_human": 3,
+ "review": {
+  "comments": [
+   {
+    "file": "livekit-agents/livekit/agents/job.py",
+    "line": 280,
+    "severity": "bug",
+    "body": "The `_flush_early_log_buffer` method should handle the case where `_early_log_handler` is None to avoid a potential `AttributeError`."
+   }
+  ],
+  "input_tokens": 3801,
+  "output_tokens": 374,
+  "seconds": 47.6,
+  "model": "qwen2.5-coder:7b",
+  "context": null,
+  "dropped": 4
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 343,
+  "output_tokens": 6
+ },
+ "location_hits": 0,
+ "wall_seconds": 50.1,
+ "judge_v1": {
+  "matches": [],
+  "input_tokens": 309,
+  "output_tokens": 6
+ }
+}

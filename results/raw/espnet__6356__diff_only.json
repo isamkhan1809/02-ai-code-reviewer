@@ -1,0 +1,60 @@
+{
+ "task_id": "espnet__6356",
+ "repo": "espnet/espnet",
+ "difficulty": "Type1_Direct",
+ "language": "Python",
+ "mode": "diff_only",
+ "n_human": 0,
+ "review": {
+  "comments": [
+   {
+    "file": "espnet2/text/whisper_token_id_converter.py",
+    "line": 70,
+    "severity": "bug",
+    "body": "The code checks for `additional_special_tokens` but then uses `timestamps + sc` for `additional_special_tokens`. This will cause an error because `additional_special_tokens` expects a list of tokens, not a list of strings."
+   },
+   {
+    "file": "espnet2/text/whisper_tokenizer.py",
+    "line": 93,
+    "severity": "bug",
+    "body": "The code checks for `additional_special_tokens` but then uses `timestamps + sc` for `additional_special_tokens`. This will cause an error because `additional_special_tokens` expects a list of tokens, not a list of strings."
+   },
+   {
+    "file": "espnet2/ps2st/qwen2_scorer.py",
+    "line": 54,
+    "severity": "bug",
+    "body": "The code uses `past_kv.layers[0].get_seq_length()` which is not a standard attribute in `past_kv`. This will cause an error unless `past_kv` is a custom object with this method."
+   },
+   {
+    "file": "espnet2/ps2st/qwen2_scorer.py",
+    "line": 54,
+    "severity": "suggestion",
+    "body": "Consider adding a comment explaining why this workaround is necessary and what it does."
+   },
+   {
+    "file": "espnet2/ps2st/espnet_model.py",
+    "line": 25,
+    "severity": "suggestion",
+    "body": "The code uses a try-except block to handle the import of `no_init_weights`. This is not necessary if the import error is handled by the outer try-except block. Consider removing the inner try-except block."
+   }
+  ],
+  "input_tokens": 1479,
+  "output_tokens": 418,
+  "seconds": 38.3,
+  "model": "qwen2.5-coder:7b",
+  "context": null,
+  "dropped": 0
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 455,
+  "output_tokens": 6
+ },
+ "location_hits": 0,
+ "wall_seconds": 42.7,
+ "judge_v1": {
+  "matches": [],
+  "input_tokens": 726,
+  "output_tokens": 6
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "task_id": "litgpt__2188",
+ "repo": "Lightning-AI/litgpt",
+ "difficulty": "Type2_Contextual",
+ "language": "Python",
+ "mode": "diff_plus_context",
+ "n_human": 2,
+ "review": {
+  "comments": [
+   {
+    "file": "litgpt/deploy/serve.py",
+    "line": 69,
+    "severity": "bug",
+    "body": "The `generate_strategy` assignment is redundant and can be removed."
+   },
+   {
+    "file": "tests/test_serve.py",
+    "line": 284,
+    "severity": "bug",
+    "body": "The `run_server` function is not being used. It should be called to start the server."
+   },
+   {
+    "file": "tests/test_serve.py",
+    "line": 294,
+    "severity": "bug",
+    "body": "The `_wait_and_check_response` function is not defined. It should be imported or defined."
+   },
+   {
+    "file": "tests/test_serve.py",
+    "line": 297,
+    "severity": "bug",
+    "body": "The `kill_process_tree` function is not defined. It should be imported or defined."
+   }
+  ],
+  "input_tokens": 7734,
+  "output_tokens": 293,
+  "seconds": 103.1,
+  "model": "qwen2.5-coder:7b",
+  "context": {
+   "symbols": [
+    "__init__",
+    "__init__",
+    "setup",
+    "__init__",
+    "__init__",
+    "run_server",
+    "test_serve_with_generate_strategy",
+    "run_server"
+   ],
+   "candidates": 22,
+   "kept": 22,
+   "context_tokens": 4474
+  },
+  "dropped": 1
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 371,
+  "output_tokens": 6
+ },
+ "location_hits": 1,
+ "wall_seconds": 106.6,
+ "judge_v1": {
+  "matches": [],
+  "input_tokens": 369,
+  "output_tokens": 6
+ }
+}

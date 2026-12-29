@@ -1,0 +1,73 @@
+{
+ "task_id": "stylelint__9026",
+ "repo": "stylelint/stylelint",
+ "difficulty": "Type1_Direct",
+ "language": "JavaScript",
+ "mode": "diff_plus_context",
+ "n_human": 1,
+ "review": {
+  "comments": [
+   {
+    "file": "lib/rules/no-invalid-position-at-import-rule/index.mjs",
+    "line": 46,
+    "severity": "bug",
+    "body": "The condition `!(nodeName === 'layer' && typeof node.nodes === 'undefined')` is incorrect. It should be `nodeName === 'layer'` to correctly identify layer at-rules."
+   },
+   {
+    "file": "lib/rules/no-invalid-position-at-import-rule/__tests__/index.mjs",
+    "line": 82,
+    "severity": "bug",
+    "body": "The test case for a layer block before an import rule is incorrect. It should not report an error for this valid CSS."
+   },
+   {
+    "file": "lib/rules/no-invalid-position-at-import-rule/__tests__/index.mjs",
+    "line": 82,
+    "severity": "bug",
+    "body": "The test case for a layer block before an import rule is missing the expected `description` field."
+   },
+   {
+    "file": "lib/rules/no-invalid-position-at-import-rule/__tests__/index.mjs",
+    "line": 82,
+    "severity": "bug",
+    "body": "The test case for a layer block before an import rule is missing the expected `endColumn` field."
+   },
+   {
+    "file": "lib/rules/no-invalid-position-at-import-rule/__tests__/index.mjs",
+    "line": 82,
+    "severity": "bug",
+    "body": "The test case for a layer block before an import rule is missing the expected `endLine` field."
+   },
+   {
+    "file": "lib/rules/no-invalid-position-at-import-rule/__tests__/index.mjs",
+    "line": 82,
+    "severity": "bug",
+    "body": "The test case for a layer block before an import rule is missing the expected `endColumn` field."
+   }
+  ],
+  "input_tokens": 3905,
+  "output_tokens": 418,
+  "seconds": 43.4,
+  "model": "qwen2.5-coder:7b",
+  "context": {
+   "symbols": [
+    "rule"
+   ],
+   "candidates": 9,
+   "kept": 9,
+   "context_tokens": 2453
+  },
+  "dropped": 0
+ },
+ "judge": {
+  "matches": [],
+  "input_tokens": 499,
+  "output_tokens": 6
+ },
+ "location_hits": 0,
+ "wall_seconds": 47.1,
+ "judge_v1": {
+  "matches": [],
+  "input_tokens": 465,
+  "output_tokens": 6
+ }
+}
