@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&pause=1000&color=9333EA&center=true&vCenter=true&multiline=true&repeat=true&width=720&height=120&lines=A+GitHub+App+that+reviews+your+pull+requests;Webhook+%E2%80%A2+diff+%E2%80%A2+tree-sitter+context+%E2%80%A2+LLM+%E2%80%A2+line+comments;Benchmarked+on+SWE-PRBench%3A+diff+only+vs+diff+%2B+context;Runs+free+on+a+local+model+or+on+Claude" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&pause=1000&color=9333EA&center=true&vCenter=true&multiline=true&repeat=true&width=860&height=120&lines=A+GitHub+App+that+reviews+your+pull+requests;Webhook+%E2%80%A2+diff+%E2%80%A2+tree-sitter+context+%E2%80%A2+LLM+%E2%80%A2+line+comments;Benchmarked+on+SWE-PRBench%3A+diff+only+vs+diff+%2B+context;Runs+free+on+a+local+model+or+on+Claude" alt="Typing SVG" />
 </p>
 
 <p align="center">
