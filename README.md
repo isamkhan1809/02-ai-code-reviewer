@@ -1,6 +1,28 @@
-# 02 · Your own AI code reviewer
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&height=220&text=AI+Code+Reviewer&fontAlign=50&fontAlignY=40&color=timeGradient&customColorList=6,8,12,14,20&fontColor=ffffff&fontSize=40&animation=fadeIn&desc=02+%C2%B7+GitHub+App+%E2%86%92+diff+%2B+repo+context+%E2%86%92+line+comments&descAlignY=62&descSize=16" width="100%" />
+</p>
 
-![diff only vs diff + repo context](results/comparison.png)
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&pause=1000&color=9333EA&center=true&vCenter=true&multiline=true&repeat=true&width=720&height=120&lines=A+GitHub+App+that+reviews+your+pull+requests;Webhook+%E2%80%A2+diff+%E2%80%A2+tree-sitter+context+%E2%80%A2+LLM+%E2%80%A2+line+comments;Benchmarked+on+SWE-PRBench%3A+diff+only+vs+diff+%2B+context;Runs+free+on+a+local+model+or+on+Claude" alt="Typing SVG" />
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.13+-9333ea?style=for-the-badge&logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/FastAPI-webhook-9333ea?style=for-the-badge&logo=fastapi&logoColor=white" />
+  <img src="https://img.shields.io/badge/GitHub_App-JWT_auth-9333ea?style=for-the-badge&logo=github&logoColor=white" />
+  <img src="https://img.shields.io/badge/tree--sitter-5_languages-9333ea?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Ollama-qwen2.5--coder-9333ea?style=for-the-badge&logo=ollama&logoColor=white" />
+  <img src="https://img.shields.io/badge/Claude-optional-9333ea?style=for-the-badge&logo=anthropic&logoColor=white" />
+  <img src="https://img.shields.io/badge/SWE--PRBench-29_PRs-9333ea?style=for-the-badge" />
+</p>
+
+<p align="center">
+  <img src="assets/stats.svg" width="100%" alt="Eval summary cards" />
+</p>
+
+---
+
+## Overview
 
 A GitHub App like CodeRabbit: it wakes up when a pull request opens, reads the diff, pulls in
 context from the rest of the repository (the functions the diff touches and who calls them), asks an
@@ -10,7 +32,13 @@ It is measured on **[SWE-PRBench](https://huggingface.co/datasets/foundry-ai/swe
 (March 2026): real merged PRs with the issues human reviewers actually flagged. The paper's
 number to beat is **15–31%** of human-flagged issues caught by 8 frontier models from the diff alone.
 
-## The numbers
+---
+
+## Results
+
+<p align="center">
+  <img src="assets/eval.svg" width="100%" alt="Animated chart: diff only vs diff plus repo context" />
+</p>
 
 Local reviewer **qwen2.5-coder 7B** (Ollama, on a MacBook Air M3), 29 PRs from the paper's
 `eval_100` split (stratified by issue type; 1 of 30 dropped because its head commit couldn't be
@@ -46,7 +74,57 @@ yes/no check. Both versions are kept in `results/raw/*.json` (`judge` and `judge
 (`LLM_PROVIDER=anthropic LLM_MODEL=claude-haiku-5-5`). At the token counts above, the whole 29-PR,
 two-mode run would cost about **$0.05** in Haiku API fees.
 
-## How it works
+---
+
+## Features
+
+| Feature | Details |
+|---|---|
+| **GitHub App webhook** | `POST /webhook` on `pull_request` opened / synchronize / reopened, HMAC-SHA256 verified |
+| **App auth** | RS256 JWT → installation token, no personal token needed |
+| **Diff parsing** | Files, hunks and new-side line numbers, so comments land on real diff lines |
+| **Repo context** | tree-sitter finds the function/class around each change (Python, JS, TS, Go, Java) |
+| **Callers** | `git grep -w` for every touched symbol, other files first, tests last |
+| **Related PRs** | GitHub search for merged PRs with a similar title |
+| **Token budget** | Context ranked and packed into 6,000 tokens by default |
+| **Line comments** | One review with inline comments; off-diff lines snapped or dropped |
+| **Any LLM** | Ollama (free, local), Anthropic or OpenAI behind one interface |
+| **Benchmark harness** | Both modes on SWE-PRBench, two-step LLM judge, cost per PR at Claude prices |
+
+---
+
+## Architecture
+
+```
+┌──────────────────────────────────────────────────────────────────────┐
+│                          AI code reviewer                            │
+│                                                                      │
+│  GitHub ── pull_request event ──▶ app.py  (FastAPI, HMAC check)      │
+│                                      │                               │
+│                                      ▼                               │
+│                     reviewer/github.py  JWT → installation token     │
+│                                      │                               │
+│            ┌─────────────────────────┼──────────────────────────┐    │
+│            ▼                         ▼                          ▼    │
+│   reviewer/diff.py         reviewer/context.py           related PRs │
+│   files · hunks · lines    tree-sitter definitions      (search API) │
+│                            git grep callers                          │
+│            └──────────── token budget (6,000) ──────────────────┘    │
+│                                      │                               │
+│                                      ▼                               │
+│                     reviewer/review.py ──▶ reviewer/llm.py           │
+│                     JSON comments        Ollama · Claude · OpenAI    │
+│                                      │                               │
+│                                      ▼                               │
+│                  POST /pulls/{n}/reviews  (inline line comments)     │
+│                                                                      │
+│  eval/run_eval.py ── SWE-PRBench ── judge ──▶ eval/report.py         │
+└──────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## Pipeline step by step
 
 ```
 webhook  pull_request.opened / synchronize / reopened  (app.py, HMAC-verified)
@@ -65,7 +143,9 @@ eval     eval/run_eval.py runs both modes on SWE-PRBench, an LLM judge matches b
            human comments; eval/report.py -> results/summary.json + results/comparison.png
 ```
 
-## Run it
+---
+
+## Quick Start
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
@@ -103,11 +183,55 @@ cp .env.example .env
    ```
 5. Open a PR on the test repo. The review appears within a minute or two.
 
+---
+
 ## Tests
 
 ```bash
 .venv/bin/python -m pytest -q tests     # diff parsing, tree-sitter symbols, caller search, JSON parsing
 ```
+
+---
+
+## Project Structure
+
+```
+02-ai-code-reviewer/
+├── app.py                    # FastAPI webhook for the GitHub App
+├── review_pr.py              # review any public PR from the terminal
+├── app-manifest.json         # GitHub App permissions + events
+├── reviewer/
+│   ├── github.py             # JWT, installation token, PR, diff, post review
+│   ├── diff.py               # unified diff parser
+│   ├── context.py            # tree-sitter + git grep context builder
+│   ├── review.py             # prompt, JSON parsing, line snapping
+│   └── llm.py                # Ollama / Anthropic / OpenAI + prices
+├── eval/
+│   ├── run_eval.py           # SWE-PRBench harness + judge
+│   ├── rejudge.py            # re-grade saved reviews
+│   └── report.py             # summary.json + comparison.png
+├── assets/                   # animated SVG charts + generator
+├── results/                  # summary, logs, raw per-PR reviews
+└── tests/test_core.py
+```
+
+---
+
+## Configuration
+
+| Environment Variable | Default | Description |
+|---|---|---|
+| `LLM_PROVIDER` | `ollama` | `ollama`, `anthropic` or `openai` |
+| `LLM_MODEL` | `qwen2.5-coder:7b` | model name for that provider |
+| `REVIEW_WITH_CONTEXT` | `1` | `0` reviews from the diff only |
+| `CONTEXT_BUDGET_TOKENS` | `6000` | repo-context budget per review |
+| `OLLAMA_URL` | `http://localhost:11434` | local model server |
+| `GITHUB_APP_ID` | | the App's id |
+| `GITHUB_PRIVATE_KEY_PATH` | | the App's `.pem` (gitignored) |
+| `GITHUB_WEBHOOK_SECRET` | | webhook HMAC secret |
+| `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` | | only for those providers |
+
+---
 
 ## Honest caveats
 
@@ -126,4 +250,13 @@ cp .env.example .env
 
 ---
 
-Part of a series of three hard AI projects: [01 · LLM from scratch](https://github.com/isamkhan1809/01-llm-from-scratch) · [02 · AI code reviewer](https://github.com/isamkhan1809/02-ai-code-reviewer) · [03 · real-time voice agent](https://github.com/isamkhan1809/03-voice-agent)
+<p align="center">
+  <b>Part of a series of three hard AI projects</b><br/>
+  <a href="https://github.com/isamkhan1809/01-llm-from-scratch">01 · LLM from scratch</a> ·
+  <a href="https://github.com/isamkhan1809/02-ai-code-reviewer">02 · AI code reviewer</a> ·
+  <a href="https://github.com/isamkhan1809/03-voice-agent">03 · real-time voice agent</a>
+</p>
+
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&height=120&section=footer&color=timeGradient&customColorList=6,8,12,14,20&animation=fadeIn" width="100%" />
+</p>
